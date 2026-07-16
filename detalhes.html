@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detalhes do Projeto</title>
+    <meta name="description" content="Detalhes do projeto">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/output.css">
+
+    <style>
+        :root {
+            --chrome-electric-text: linear-gradient(112deg, #fff 0%, #eef7ff 9%, #8fa2b8 18%, #f9fdff 27%, #5d748e 36%, #d9e7f5 45%, #15d9ff 53%, #f8fbff 59%, #718aa8 69%, #c6d6e7 78%, #7a5cff 88%, #fff 100%);
+            --chrome-electric-border: linear-gradient(135deg, rgba(255,255,255,.98), rgba(134,154,178,.95) 16%, rgba(255,255,255,.98) 29%, rgba(21,217,255,.95) 45%, rgba(71,94,130,.96) 58%, rgba(236,246,255,.98) 72%, rgba(122,92,255,.92) 86%, rgba(255,255,255,.96));
+            --chrome-electric-dark: linear-gradient(145deg, rgba(3,7,18,.98), rgba(7,13,31,.96) 48%, rgba(2,6,16,.98));
+            --chrome-electric-glow: 0 0 10px rgba(21,217,255,.35), 0 0 26px rgba(124,58,237,.24), 0 0 46px rgba(56,189,248,.16);
+        }
+        body { background-color: #030712; color: #f3f4f6; font-family: 'Outfit', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb { background: #312e81; border-radius: 10px; }
+
+        .glass-nav { background: rgba(3,7,18,0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .glass-nav.scrolled { background: rgba(3,7,18,0.85); box-shadow: 0 8px 32px rgba(0,0,0,0.5); }
+        .glass-card { background: rgba(15,23,42,0.4); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.05); transition: all 0.4s ease; box-shadow: 0 4px 30px rgba(0,0,0,.3); }
+        .glass-card:hover { transform: translateY(-4px); border-color: rgba(180,235,255,.38); box-shadow: 0 20px 40px rgba(0,0,0,.5), var(--chrome-electric-glow); }
+        .glass-subtle { background: rgba(15,23,42,0.25); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.05); }
+
+        .text-gradient { background: radial-gradient(circle at 18% 18%, rgba(255,255,255,.98) 0 6%, transparent 13%), radial-gradient(circle at 74% 46%, rgba(21,217,255,.9) 0 5%, transparent 12%), var(--chrome-electric-text); background-size: 140% 140%, 180% 180%, 260% 260%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; text-shadow: 0 1px 0 rgba(255,255,255,.82), 0 0 14px rgba(21,217,255,.52), 0 0 34px rgba(124,58,237,.34); }
+        .text-primary, .text-secondary, .text-accent, .hover\:text-primary:hover, .group:hover .group-hover\:text-primary { color: #dff8ff; text-shadow: 0 0 10px rgba(21,217,255,.32), 0 0 18px rgba(124,58,237,.22); }
+        i.text-primary, i.text-secondary, i.text-accent, .glass-subtle i, .glass-card i { background: var(--chrome-electric-text); background-size: 220% 220%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; filter: drop-shadow(0 0 7px rgba(21,217,255,.38)) drop-shadow(0 0 14px rgba(124,58,237,.18)); }
+        .bg-gradient-to-r.from-primary.to-secondary { border: 1px solid transparent; background: var(--chrome-electric-dark) padding-box, var(--chrome-electric-border) border-box; color: #f7fbff; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 10px 28px rgba(0,0,0,.35), 0 0 18px rgba(21,217,255,.22), 0 0 34px rgba(124,58,237,.16); text-shadow: 0 0 9px rgba(21,217,255,.36), 0 0 18px rgba(124,58,237,.22); }
+        .bg-gradient-to-r.from-primary.to-secondary:hover { filter: brightness(1.12) saturate(1.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 14px 34px rgba(0,0,0,.42), 0 0 24px rgba(21,217,255,.38), 0 0 52px rgba(124,58,237,.26); }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Lightbox */
+        .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.92); display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.3s ease; cursor: zoom-out; }
+        .lightbox.active { opacity: 1; visibility: visible; }
+        .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: 12px; box-shadow: 0 0 80px rgba(56,189,248,0.15); }
+
+        /* Loading skeleton */
+        .skeleton { background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 12px; }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+        .grid-bg { background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 60px 60px; }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden grid-bg">
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <img id="lightboxImg" src="" alt="">
+    </div>
+
+    <!-- Background Glows -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute top-[10%] left-[20%] w-[30%] h-[30%] bg-sky-500/5 rounded-full blur-[100px] animate-pulse"></div>
+        <div class="absolute bottom-[10%] right-[20%] w-[30%] h-[30%] bg-violet-500/5 rounded-full blur-[100px] animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Nav -->
+    <header id="mainHeader" class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-500">
+        <div class="container mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 text-slate-400 hover:text-white transition-all group">
+                <div class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-primary/10 transition-colors border border-white/5">
+                    <i class="fa-solid fa-arrow-left text-sm group-hover:-translate-x-1 transition-transform"></i>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-widest hidden sm:inline">Voltar ao Portfólio</span>
+            </a>
+            <a href="index.html#projetos" class="px-4 py-2 rounded-xl glass-subtle text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-white transition-all border border-white/5">
+                <i class="fa-solid fa-grid-2 mr-1"></i> Todos os Projetos
+            </a>
+        </div>
+    </header>
+
+    <!-- Loading State -->
+    <div id="loading-state" class="pt-20">
+        <div class="w-full h-[50vh] sm:h-[60vh] skeleton"></div>
+        <div class="container mx-auto px-4 sm:px-6 py-12 max-w-5xl">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="skeleton h-8 w-3/4"></div>
+                    <div class="skeleton h-4 w-full"></div>
+                    <div class="skeleton h-4 w-5/6"></div>
+                    <div class="skeleton h-4 w-4/6"></div>
+                </div>
+                <div class="space-y-4">
+                    <div class="skeleton h-32"></div>
+                    <div class="skeleton h-24"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content (populated by JS) -->
+    <div id="project-content" class="hidden pt-20"></div>
+
+    <!-- 404 State -->
+    <div id="not-found" class="hidden pt-40 text-center px-4">
+        <div class="w-20 h-20 bg-slate-800/50 rounded-3xl flex items-center justify-center mx-auto mb-6">
+            <i class="fa-solid fa-folder-open text-3xl text-slate-600"></i>
+        </div>
+        <h1 class="text-3xl font-black text-white mb-3">Projeto não encontrado</h1>
+        <p class="text-slate-400 mb-8">Este projeto não existe ou foi removido.</p>
+        <a href="index.html" class="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-primary to-secondary text-white font-bold hover:opacity-90 transition-all">
+            <i class="fa-solid fa-home"></i> Voltar ao Portfólio
+        </a>
+    </div>
+
+    <script>
+    async function init() {
+        const params = new URLSearchParams(window.location.search);
+        const id = parseInt(params.get('id'));
+
+        if (!id) { window.location.href = 'index.html'; return; }
+
+        try {
+            const response = await fetch('data.json?v=' + Date.now());
+            if (!response.ok) throw new Error('Failed to load data');
+            const data = await response.json();
+
+            const project = data.projetos.find(p => parseInt(p.id) === id);
+
+            document.getElementById('loading-state').classList.add('hidden');
+
+            if (!project) {
+                document.getElementById('not-found').classList.remove('hidden');
+                return;
+            }
+
+            // Set meta
+            const profileName = data.perfil?.nome || 'Portfólio';
+            document.title = `${project.nome} | ${profileName}`;
+            document.querySelector('meta[name="description"]').content = project.descricao || '';
+
+            const statusConcluido = ['concluido', 'concluído'].includes((project.status || '').toLowerCase());
+            const statusClass = statusConcluido ? 'concluido' : 'em_desenvolvimento';
+            const descricao = project.descricao_longa || project.descricao || '';
+
+            let dateStr = 'Recente';
+            try {
+                const d = new Date((project.data_criacao || '').replace(' ', 'T'));
+                if (!isNaN(d.getTime())) dateStr = d.toLocaleDateString('pt-BR');
+            } catch(e) {}
+
+            // Related projects (excluding current)
+            const related = (data.projetos || []).filter(p => parseInt(p.id) !== id).slice(0, 3);
+
+            const relatedHTML = related.length ? `
+                <div class="mt-16 reveal">
+                    <h3 class="text-2xl font-black tracking-tighter mb-8 text-center">
+                        Projetos <span class="text-gradient">Relacionados</span>
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${related.map(rel => {
+                            const relStatus = ['concluido', 'concluído'].includes((rel.status || '').toLowerCase()) ? 'concluido' : 'em_desenvolvimento';
+                            return `
+                            <a href="detalhes.html?id=${rel.id}" class="glass-card rounded-xl overflow-hidden group block">
+                                <div class="h-40 overflow-hidden relative">
+                                    <img src="uploads/${rel.foto || 'default-project.png'}" alt="${rel.nome}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent"></div>
+                                    <div class="absolute top-3 right-3">
+                                        <span class="px-2 py-1 rounded-full text-[9px] font-black uppercase tracking-wider backdrop-blur-xl border border-white/10 ${relStatus === 'concluido' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'}">
+                                            ${rel.status || 'Em progresso'}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="p-4">
+                                    <h4 class="text-sm font-bold text-white group-hover:text-primary transition-colors line-clamp-1">${rel.nome}</h4>
+                                    <p class="text-slate-500 text-xs mt-1 line-clamp-1">${rel.descricao || ''}</p>
+                                </div>
+                            </a>`;
+                        }).join('')}
+                    </div>
+                </div>` : '';
+
+            const linksHTML = (project.github_url || project.demo_url) ? `
+                <div class="glass-card rounded-2xl p-8">
+                    <h3 class="text-xs font-black uppercase tracking-[0.3em] text-secondary mb-6 flex items-center gap-4">
+                        <i class="fa-solid fa-link"></i> Links
+                        <div class="h-px flex-grow bg-white/5"></div>
+                    </h3>
+                    <div class="flex flex-wrap gap-4">
+                        ${project.github_url ? `<a href="${project.github_url}" target="_blank" rel="noopener" class="px-6 py-3 rounded-xl glass-subtle text-white font-bold text-sm hover:bg-white/10 transition-all flex items-center gap-2"><i class="fa-brands fa-github"></i> Ver no GitHub</a>` : ''}
+                        ${project.demo_url ? `<a href="${project.demo_url}" target="_blank" rel="noopener" class="px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-bold text-sm hover:opacity-90 transition-all flex items-center gap-2"><i class="fa-solid fa-external-link-alt"></i> URL</a>` : ''}
+                    </div>
+                </div>` : '';
+
+            const techHTML = project.tecnologias?.length ? `
+                <div class="glass-card rounded-2xl p-6">
+                    <h4 class="text-xs font-black uppercase tracking-widest text-slate-500 mb-4">Tecnologias</h4>
+                    <div class="flex flex-wrap gap-2">
+                        ${project.tecnologias.map(t => `<span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-300 font-medium hover:border-primary/30 hover:text-primary transition-all cursor-default">${t}</span>`).join('')}
+                    </div>
+                </div>` : '';
+
+            // Gallery HTML
+            const galleryHTML = project.imagens?.length ? `
+                <div class="glass-card rounded-2xl p-8 mt-8">
+                    <h3 class="text-xs font-black uppercase tracking-[0.3em] text-primary mb-6 flex items-center gap-4">
+                        <i class="fa-regular fa-images"></i> Galeria
+                        <div class="h-px flex-grow bg-white/5"></div>
+                    </h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        ${project.imagens.map(img => `
+                        <div class="aspect-square rounded-xl overflow-hidden cursor-zoom-in gallery-item">
+                            <img src="uploads/${img}" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" loading="lazy">
+                        </div>
+                        `).join('')}
+                    </div>
+                </div>` : '';
+
+            const html = `
+                <!-- Hero Image -->
+                <section class="relative">
+                    <div class="w-full h-[50vh] sm:h-[60vh] overflow-hidden relative cursor-zoom-in" id="heroImage">
+                        <img src="uploads/${project.foto || 'default-project.png'}"
+                             alt="${project.nome}"
+                             class="w-full h-full object-cover brightness-75 hover:brightness-90 transition-all duration-700"
+                             loading="eager">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#030712] via-[#030712]/40 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-12 container mx-auto">
+                            <div class="inline-flex items-center px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest backdrop-blur-xl border border-white/10 mb-4 ${statusConcluido ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'}">
+                                <span class="relative flex h-2 w-2 mr-2">
+                                    ${statusConcluido
+                                        ? '<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>'
+                                        : '<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>'
+                                    }
+                                </span>
+                                ${project.status || 'Em progresso'}
+                            </div>
+                            <h1 class="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tighter text-white drop-shadow-2xl">${project.nome}</h1>
+                            <p class="text-slate-400 text-sm mt-2 max-w-xl">Criado em ${dateStr}</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Main Content -->
+                <main class="container mx-auto px-4 sm:px-6 py-12 max-w-5xl">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                        <!-- Left: Description + Links -->
+                        <div class="lg:col-span-2 space-y-8 reveal">
+                            <div class="glass-card rounded-2xl p-8">
+                                <h3 class="text-xs font-black uppercase tracking-[0.3em] text-primary mb-6 flex items-center gap-4">
+                                    <i class="fa-solid fa-align-left"></i> Sobre o Projeto
+                                    <div class="h-px flex-grow bg-white/5"></div>
+                                </h3>
+                                <div class="text-slate-300 text-base leading-relaxed space-y-4">
+                                    ${descricao.replace(/\n/g, '<br>')}
+                                </div>
+                            </div>
+                            ${linksHTML}
+                            ${galleryHTML}
+                        </div>
+
+                        <!-- Right: Sidebar -->
+                        <div class="space-y-6 reveal" style="transition-delay: 0.2s;">
+                            <div class="glass-card rounded-2xl p-6 space-y-5">
+                                <h4 class="text-xs font-black uppercase tracking-widest text-slate-500">Informações</h4>
+                                <div class="space-y-4">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fa-solid fa-calendar text-primary mt-0.5 flex-shrink-0"></i>
+                                        <div>
+                                            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Data</p>
+                                            <p class="text-sm text-white font-medium">${dateStr}</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fa-solid fa-circle-info text-secondary mt-0.5 flex-shrink-0"></i>
+                                        <div>
+                                            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Status</p>
+                                            <p class="text-sm text-white font-medium">${project.status || 'Em progresso'}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            ${techHTML}
+
+                            <div class="glass-card rounded-2xl p-6 space-y-3">
+                                <h4 class="text-xs font-black uppercase tracking-widest text-slate-500 mb-2">Navegação</h4>
+                                <a href="index.html" class="w-full py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-bold text-xs uppercase tracking-widest text-center hover:opacity-90 transition-all block">
+                                    <i class="fa-solid fa-home mr-1"></i> Portfólio
+                                </a>
+                                <a href="index.html#projetos" class="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-white font-bold text-xs uppercase tracking-widest text-center hover:bg-white/10 transition-all block">
+                                    <i class="fa-solid fa-grid-2 mr-1"></i> Todos os Projetos
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    ${relatedHTML}
+                </main>
+
+                <!-- Footer -->
+                <footer class="border-t border-white/5 bg-[#000000]/30 backdrop-blur-xl py-8 mt-8">
+                    <div class="container mx-auto px-6 text-center">
+                        <p class="text-slate-600 text-xs">&copy; ${new Date().getFullYear()} <span class="text-slate-400">${profileName}</span></p>
+                    </div>
+                </footer>
+            `;
+
+            const contentEl = document.getElementById('project-content');
+            contentEl.innerHTML = html;
+            contentEl.classList.remove('hidden');
+
+            // Scroll reveal
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Header scroll effect
+            const header = document.getElementById('mainHeader');
+            window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 50));
+
+            // Setup Lightbox
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            
+            document.querySelectorAll('#heroImage, .gallery-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    lightboxImg.src = item.querySelector('img').src;
+                    lightbox.classList.add('active');
+                });
+            });
+            lightbox.addEventListener('click', () => lightbox.classList.remove('active'));
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox.classList.remove('active'); });
+
+        } catch(err) {
+            console.error('Error loading project:', err);
+            document.getElementById('loading-state').classList.add('hidden');
+            document.getElementById('not-found').classList.remove('hidden');
+        }
+    }
+
+    init();
+    <script src="assets/js/lightning.js"></script>
+</body>
+</html>

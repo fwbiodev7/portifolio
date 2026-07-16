@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfólio | Fabio</title>
+    <meta name="description" content="Desenvolvedor Full Stack">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS do Tailwind (Compilado localmente) -->
+    <link rel="stylesheet" href="assets/css/output.css">
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-primary/30 selection:text-white relative font-sans noise grid-bg">
+
+    <!-- Cursor Glow (Desktop Only) -->
+    <div id="cursorGlow" class="cursor-glow hidden lg:block"></div>
+
+    <canvas id="particlesCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- Background Decorations -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute top-[10%] left-[20%] w-[30%] h-[30%] bg-sky-500/5 rounded-full blur-[100px] animate-pulse"></div>
+        <div class="absolute bottom-[10%] right-[20%] w-[30%] h-[30%] bg-violet-500/5 rounded-full blur-[100px] animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header id="mainHeader" class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-500">
+        <div class="container mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="relative w-10 h-10 rounded-xl overflow-hidden p-[2px] bg-gradient-to-br from-primary via-secondary to-accent">
+                    <div class="w-full h-full bg-dark-900 rounded-[10px] flex items-center justify-center group-hover:bg-transparent transition-all duration-500">
+                        <i class="fa-solid fa-bolt text-white group-hover:scale-110 transition-transform text-sm"></i>
+                    </div>
+                </div>
+                <span class="text-lg font-bold tracking-tight text-white hidden sm:block">Fabio</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex items-center gap-8">
+                <a href="#sobre" class="text-sm font-medium text-gray-400 hover:text-white transition-colors relative group/nav">
+                    Sobre
+                    <span class="absolute -bottom-1 left-0 w-0 h-[2px] bg-primary transition-all duration-300 group-hover/nav:w-full"></span>
+                </a>
+                <a href="#habilidades" class="text-sm font-medium text-gray-400 hover:text-white transition-colors relative group/nav">
+                    Habilidades
+                    <span class="absolute -bottom-1 left-0 w-0 h-[2px] bg-secondary transition-all duration-300 group-hover/nav:w-full"></span>
+                </a>
+                <a href="#experiencia" class="text-sm font-medium text-gray-400 hover:text-white transition-colors relative group/nav">
+                    Experiência
+                    <span class="absolute -bottom-1 left-0 w-0 h-[2px] bg-accent transition-all duration-300 group-hover/nav:w-full"></span>
+                </a>
+                <a href="#projetos" class="text-sm font-medium text-gray-400 hover:text-white transition-colors relative group/nav">
+                    Projetos
+                    <span class="absolute -bottom-1 left-0 w-0 h-[2px] bg-primary transition-all duration-300 group-hover/nav:w-full"></span>
+                </a>
+                <a href="#contato" class="text-sm font-medium text-gray-400 hover:text-white transition-colors relative group/nav">
+                    Contato
+                    <span class="absolute -bottom-1 left-0 w-0 h-[2px] bg-secondary transition-all duration-300 group-hover/nav:w-full"></span>
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="menuToggle" class="lg:hidden relative z-[70] w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex flex-col justify-center items-center gap-[5px] text-white hover:bg-white/10 transition-all group" aria-expanded="false" aria-controls="mobileMenu" aria-label="Alternar menu">
+                <span class="w-5 h-[2px] bg-current rounded-full transition-transform duration-300 origin-center group-[.is-active]:translate-y-[7px] group-[.is-active]:rotate-45"></span>
+                <span class="w-5 h-[2px] bg-current rounded-full transition-opacity duration-300 origin-center group-[.is-active]:opacity-0"></span>
+                <span class="w-5 h-[2px] bg-current rounded-full transition-transform duration-300 origin-center group-[.is-active]:-translate-y-[7px] group-[.is-active]:-rotate-45"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <nav id="mobileMenu" aria-hidden="true" class="fixed top-0 right-0 w-80 max-w-full h-full z-[60] bg-dark-900/95 backdrop-blur-xl border-l border-white/10 p-8 pt-24 flex flex-col gap-6 transform translate-x-full transition-transform duration-300 ease-in-out">
+        <a href="#sobre" class="mobile-link text-lg font-semibold text-gray-300 hover:text-white transition-colors border-b border-white/5 pb-3">Sobre</a>
+        <a href="#habilidades" class="mobile-link text-lg font-semibold text-gray-300 hover:text-white transition-colors border-b border-white/5 pb-3">Habilidades</a>
+        <a href="#experiencia" class="mobile-link text-lg font-semibold text-gray-300 hover:text-white transition-colors border-b border-white/5 pb-3">Experiência</a>
+        <a href="#projetos" class="mobile-link text-lg font-semibold text-gray-300 hover:text-white transition-colors border-b border-white/5 pb-3">Projetos</a>
+        <a href="#contato" class="mobile-link text-lg font-semibold text-gray-300 hover:text-white transition-colors border-b border-white/5 pb-3">Contato</a>
+        <div class="mt-auto pt-6 flex gap-3">
+                        <a href="https://github.com/fwbiodev7" target="_blank" class="flex-1 py-3 rounded-xl bg-white/5 border border-white/10 text-center text-slate-300 hover:text-white hover:bg-white/10 transition-all">
+                <i class="fa-brands fa-github"></i>
+            </a>
+                                    <a href="https://instagram.com/fwbio7" target="_blank" class="flex-1 py-3 rounded-xl bg-white/5 border border-white/10 text-center text-slate-300 hover:text-white hover:bg-white/10 transition-all">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+                                    <a href="https://wa.me/5535988442138" target="_blank" class="flex-1 py-3 rounded-xl bg-white/5 border border-white/10 text-center text-slate-300 hover:text-white hover:bg-white/10 transition-all">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+                    </div>
+    </nav>
+    <div id="menuOverlay" class="fixed inset-0 bg-black/50 z-[55] opacity-0 pointer-events-none transition-opacity duration-300 ease-in-out"></div>
+
+
+    <!-- ===================== HERO ===================== -->
+    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-32 px-4 sm:px-6">
+        <div class="container mx-auto">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-20">
+
+                <!-- Text Column -->
+                <div class="flex-1 text-left lg:text-center space-y-8 max-w-2xl mx-auto">
+                    <!-- Status Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-subtle text-xs tracking-wider font-semibold text-primary lg:mx-auto">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                        </span>
+                        Desenvolvedor Full Stack                    </div>
+
+                    <!-- Name -->
+                    <h1 class="text-5xl sm:text-6xl lg:text-8xl font-black tracking-tighter leading-[0.9]">
+                        <span class="text-gradient">Fabio</span>
+                    </h1>
+
+                    <!-- Typing Effect Container -->
+                    <div class="h-8 flex items-center justify-start lg:justify-center">
+                        <span id="typingText" class="font-mono text-sm sm:text-base text-slate-300"></span>
+                        <span class="inline-block w-[2px] h-5 bg-primary ml-1 animate-pulse"></span>
+                    </div>
+
+                    <!-- Description -->
+                    <p class="text-base lg:text-lg text-slate-300 leading-relaxed max-w-lg mx-auto lg:mx-auto">
+                        Olá! Sou um desenvolvedor focado em criar soluções incríveis, modernas e performáticas.                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-start lg:items-center justify-start lg:justify-center gap-4 pt-4">
+                        <a href="#projetos" class="group w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-primary via-secondary to-accent text-white font-bold shadow-lg shadow-primary/20 hover:shadow-primary/40 hover:-translate-y-1 transition-all flex items-center justify-center gap-3">
+                            Veja meus projetos
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                                                <a href="https://github.com/fwbiodev7" target="_blank" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-card text-white font-bold hover:bg-white/10 transition-all flex items-center justify-center gap-3">
+                            <i class="fa-brands fa-github text-xl"></i> GitHub
+                        </a>
+                                            </div>
+                </div>
+
+                <!-- Photo Column -->
+                <div class="flex-1 w-full max-w-xs sm:max-w-sm lg:max-w-md relative mx-auto lg:mx-0 hidden">
+                    <!-- Glow Behind Photo -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-primary/20 via-secondary/20 to-accent/20 rounded-[3rem] blur-3xl scale-90"></div>
+
+                    <div class="relative w-full aspect-square rounded-[2.5rem] overflow-hidden glass-card p-2 border-white/10 animate-float">
+                        <div class="w-full h-full rounded-[2rem] overflow-hidden">
+                            <img src="uploads/1777989745_24101fc72a.jpeg"
+                                 alt="Foto de Fabio"
+                                 class="w-full h-full object-cover brightness-95 hover:scale-105 transition-transform duration-700"
+                                 loading="eager">
+                        </div>
+
+                        <!-- Floating Badges -->
+                        <div class="absolute -bottom-3 -left-3 glass-subtle px-4 py-2 rounded-xl flex items-center gap-2 animate-pulse-glow">
+                            <i class="fa-solid fa-code text-primary text-sm"></i>
+                            <span class="text-xs font-bold text-white">Dev</span>
+                        </div>
+                        <div class="absolute -top-3 -right-3 glass-subtle px-4 py-2 rounded-xl flex items-center gap-2">
+                            <i class="fa-solid fa-rocket text-secondary text-sm"></i>
+                            <span class="text-xs font-bold text-white">Creative</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== STATS ===================== -->
+    <section class="py-12 px-4 sm:px-6 reveal">
+        <div class="container mx-auto">
+            <div class="glass-card rounded-3xl p-8 border-white/10">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-left lg:text-center">
+                    <div class="space-y-1">
+                        <div class="text-4xl lg:text-5xl font-black text-gradient counter" data-target="5">0</div>
+                        <div class="text-xs font-bold uppercase tracking-widest text-slate-500">Projetos</div>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="text-4xl lg:text-5xl font-black text-gradient counter" data-target="4">0</div>
+                        <div class="text-xs font-bold uppercase tracking-widest text-slate-500">Concluidos</div>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="text-4xl lg:text-5xl font-black text-gradient counter" data-target="6">0</div>
+                        <div class="text-xs font-bold uppercase tracking-widest text-slate-500">Skills</div>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="text-4xl lg:text-5xl font-black text-gradient counter" data-target="3">0</div>
+                        <div class="text-xs font-bold uppercase tracking-widest text-slate-500">Experiencias</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SOBRE ===================== -->
+    <section id="sobre" class="py-20 lg:py-32 px-4 sm:px-6">
+        <div class="container mx-auto">
+            <div class="max-w-4xl mx-auto reveal">
+                <!-- Section Header -->
+                <div class="text-left lg:text-center mb-16 space-y-4">
+                    <span class="text-xs font-black uppercase tracking-[0.3em] text-primary">Quem sou eu</span>
+                    <h2 class="text-4xl lg:text-6xl font-black tracking-tighter">Sobre <span class="text-gradient">Mim</span></h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-primary via-secondary to-accent rounded-full lg:mx-auto"></div>
+                </div>
+
+                <!-- Content -->
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6 text-slate-300 leading-relaxed">
+                        <p class="text-lg text-slate-300 font-medium">
+                            Sou apaixonado por tecnologia e desenvolvimento web. Meu foco e criar solucoes que combinam performance, acessibilidade e design moderno.
+                        </p>
+                        <p>
+                            Trabalho com tecnologias como PHP, JavaScript, React, Tailwind CSS e diversas outras ferramentas que me permitem construir aplicacoes completas e responsivas.
+                        </p>
+                        <p>
+                            Estou sempre em busca de novos desafios e aprendizados para evoluir como profissional e entregar projetos de alta qualidade.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h4 class="text-xs font-black uppercase tracking-[0.3em] text-secondary">Tech Stack Principal</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                                        <div class="glass-subtle rounded-xl px-4 py-3 flex items-center gap-3 hover:border-primary/30 transition-all group/skill">
+                                <i class="fa-solid fa-brands fa-react text-primary group-hover/skill:scale-125 transition-transform"></i>
+                                <span class="text-sm font-medium text-white">React / Next.js</span>
+                            </div>
+                                                        <div class="glass-subtle rounded-xl px-4 py-3 flex items-center gap-3 hover:border-primary/30 transition-all group/skill">
+                                <i class="fa-solid fa-brands fa-html5 text-primary group-hover/skill:scale-125 transition-transform"></i>
+                                <span class="text-sm font-medium text-white">HTML5 / CSS3</span>
+                            </div>
+                                                        <div class="glass-subtle rounded-xl px-4 py-3 flex items-center gap-3 hover:border-primary/30 transition-all group/skill">
+                                <i class="fa-solid fa-solid fa-brush text-primary group-hover/skill:scale-125 transition-transform"></i>
+                                <span class="text-sm font-medium text-white">Tailwind CSS</span>
+                            </div>
+                                                        <div class="glass-subtle rounded-xl px-4 py-3 flex items-center gap-3 hover:border-primary/30 transition-all group/skill">
+                                <i class="fa-solid fa-database text-primary group-hover/skill:scale-125 transition-transform"></i>
+                                <span class="text-sm font-medium text-white">SQLite / MySQL</span>
+                            </div>
+                                                        <div class="glass-subtle rounded-xl px-4 py-3 flex items-center gap-3 hover:border-primary/30 transition-all group/skill">
+                                <i class="fa-solid fa-brands fa-github text-primary group-hover/skill:scale-125 transition-transform"></i>
+                                <span class="text-sm font-medium text-white">Git / GitHub</span>
+                            </div>
+                                                        <div class="glass-subtle rounded-xl px-4 py-3 flex items-center gap-3 hover:border-primary/30 transition-all group/skill">
+                                <i class="fa-solid fa-brands fa-node-js text-primary group-hover/skill:scale-125 transition-transform"></i>
+                                <span class="text-sm font-medium text-white">Node.js</span>
+                            </div>
+                                                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== HABILIDADES ===================== -->
+    <section id="habilidades" class="py-20 lg:py-32 px-4 sm:px-6">
+        <div class="container mx-auto">
+            <div class="text-left lg:text-center mb-16 space-y-4 reveal">
+                <span class="text-xs font-black uppercase tracking-[0.3em] text-secondary">Minhas Competencias</span>
+                <h2 class="text-4xl lg:text-6xl font-black tracking-tighter">Habili<span class="text-gradient">dades</span></h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-secondary via-primary to-accent rounded-full lg:mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                                <div class="glass-card rounded-2xl p-6 reveal" style="animation-delay: 0s;">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-400 flex items-center justify-center text-white text-lg flex-shrink-0">
+                            <i class="fa-solid fa-brands fa-react"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-white">React / Next.js</h3>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">frontend</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-300">Nivel</span>
+                            <span class="text-white font-mono font-bold">80%</span>
+                        </div>
+                        <div class="h-2 bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-400 rounded-full skill-bar-fill" data-width="80%"></div>
+                        </div>
+                    </div>
+                </div>
+                                <div class="glass-card rounded-2xl p-6 reveal" style="animation-delay: 0.08s;">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-400 flex items-center justify-center text-white text-lg flex-shrink-0">
+                            <i class="fa-solid fa-brands fa-html5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-white">HTML5 / CSS3</h3>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">frontend</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-300">Nivel</span>
+                            <span class="text-white font-mono font-bold">95%</span>
+                        </div>
+                        <div class="h-2 bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-400 rounded-full skill-bar-fill" data-width="95%"></div>
+                        </div>
+                    </div>
+                </div>
+                                <div class="glass-card rounded-2xl p-6 reveal" style="animation-delay: 0.16s;">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-400 flex items-center justify-center text-white text-lg flex-shrink-0">
+                            <i class="fa-solid fa-solid fa-brush"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-white">Tailwind CSS</h3>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">frontend</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-300">Nivel</span>
+                            <span class="text-white font-mono font-bold">88%</span>
+                        </div>
+                        <div class="h-2 bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-400 rounded-full skill-bar-fill" data-width="88%"></div>
+                        </div>
+                    </div>
+                </div>
+                                <div class="glass-card rounded-2xl p-6 reveal" style="animation-delay: 0.24s;">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-purple-400 flex items-center justify-center text-white text-lg flex-shrink-0">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-white">SQLite / MySQL</h3>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">backend</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-300">Nivel</span>
+                            <span class="text-white font-mono font-bold">75%</span>
+                        </div>
+                        <div class="h-2 bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-violet-500 to-purple-400 rounded-full skill-bar-fill" data-width="75%"></div>
+                        </div>
+                    </div>
+                </div>
+                                <div class="glass-card rounded-2xl p-6 reveal" style="animation-delay: 0.32s;">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-400 flex items-center justify-center text-white text-lg flex-shrink-0">
+                            <i class="fa-solid fa-brands fa-github"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-white">Git / GitHub</h3>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">tools</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-300">Nivel</span>
+                            <span class="text-white font-mono font-bold">85%</span>
+                        </div>
+                        <div class="h-2 bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full skill-bar-fill" data-width="85%"></div>
+                        </div>
+                    </div>
+                </div>
+                                <div class="glass-card rounded-2xl p-6 reveal" style="animation-delay: 0.4s;">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-purple-400 flex items-center justify-center text-white text-lg flex-shrink-0">
+                            <i class="fa-solid fa-brands fa-node-js"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-white">Node.js</h3>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">backend</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-300">Nivel</span>
+                            <span class="text-white font-mono font-bold">70%</span>
+                        </div>
+                        <div class="h-2 bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-violet-500 to-purple-400 rounded-full skill-bar-fill" data-width="70%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                            </div>
+        </div>
+    </section>
+
+    <!-- ===================== EXPERIENCIA ===================== -->
+    <section id="experiencia" class="py-20 lg:py-32 px-4 sm:px-6">
+        <div class="container mx-auto max-w-4xl">
+            <div class="text-left lg:text-center mb-16 space-y-4 reveal">
+                <span class="text-xs font-black uppercase tracking-[0.3em] text-accent">Trajetoria</span>
+                <h2 class="text-4xl lg:text-6xl font-black tracking-tighter">Minha <span class="text-gradient">Experiencia</span></h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-accent via-primary to-secondary rounded-full lg:mx-auto"></div>
+            </div>
+
+            <div class="relative">
+                <div class="timeline-line"></div>
+
+                                <div class="relative flex flex-col md:flex-row items-start md:items-center mb-16 last:mb-0 reveal ">
+                    <!-- Dot -->
+                    <div class="absolute left-5 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-gradient-to-br from-primary to-secondary border-4 border-dark-900 z-10 mt-1 md:mt-0"></div>
+
+                    <!-- Card -->
+                    <div class="ml-14 md:ml-0 md:w-[calc(50%-40px)] md:pr-12">
+                        <div class="glass-card rounded-2xl p-6">
+                            <span class="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-widest mb-3">
+                                2024 - 2026                            </span>
+                            <h3 class="text-xl font-bold text-white mb-1">Formação Técnica</h3>
+                            <p class="text-sm text-secondary font-medium mb-3">Desenvolvimento de Sistemas</p>
+                            <p class="text-sm text-slate-300 leading-relaxed">Formação Técnica com foco em desenvolvimento web, banco de dados e engenharia de software.</p>
+                        </div>
+                    </div>
+                </div>
+                                <div class="relative flex flex-col md:flex-row items-start md:items-center mb-16 last:mb-0 reveal md:flex-row-reverse">
+                    <!-- Dot -->
+                    <div class="absolute left-5 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-gradient-to-br from-primary to-secondary border-4 border-dark-900 z-10 mt-1 md:mt-0"></div>
+
+                    <!-- Card -->
+                    <div class="ml-14 md:ml-0 md:w-[calc(50%-40px)] md:pl-12">
+                        <div class="glass-card rounded-2xl p-6">
+                            <span class="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-widest mb-3">
+                                2025                            </span>
+                            <h3 class="text-xl font-bold text-white mb-1">Primeiro Projeto Full Stack</h3>
+                            <p class="text-sm text-secondary font-medium mb-3">Sistema de Ecommerce</p>
+                            <p class="text-sm text-slate-300 leading-relaxed">Desenvolvimento de um sistema ecommerce completo com PHP, MySQL e Tailwind CSS com painel administrativo.</p>
+                        </div>
+                    </div>
+                </div>
+                                <div class="relative flex flex-col md:flex-row items-start md:items-center mb-16 last:mb-0 reveal ">
+                    <!-- Dot -->
+                    <div class="absolute left-5 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-gradient-to-br from-primary to-secondary border-4 border-dark-900 z-10 mt-1 md:mt-0"></div>
+
+                    <!-- Card -->
+                    <div class="ml-14 md:ml-0 md:w-[calc(50%-40px)] md:pr-12">
+                        <div class="glass-card rounded-2xl p-6">
+                            <span class="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-widest mb-3">
+                                2025                            </span>
+                            <h3 class="text-xl font-bold text-white mb-1">Sistema Complexo </h3>
+                            <p class="text-sm text-secondary font-medium mb-3">Redesign Completo e Criação de Novas Funcionalidades</p>
+                            <p class="text-sm text-slate-300 leading-relaxed">Nova versao do StarVote que contia bastante erros de backend, e novo design feito com IA , e criação de novas funções de pesquisa e QRcode</p>
+                        </div>
+                    </div>
+                </div>
+                
+                            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PROJETOS ===================== -->
+    <section id="projetos" class="py-20 lg:py-32 px-4 sm:px-6">
+        <div class="container mx-auto">
+            <div class="text-left lg:text-center mb-16 space-y-4 reveal">
+                <span class="text-xs font-black uppercase tracking-[0.3em] text-primary">Meus Trabalhos</span>
+                <h2 class="text-4xl lg:text-6xl font-black tracking-tighter">Meus <span class="text-gradient">Projetos</span></h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-primary via-secondary to-accent rounded-full lg:mx-auto"></div>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-start lg:justify-center gap-3 mb-12 reveal">
+                <button class="filter-btn active px-5 py-2 rounded-xl glass-subtle text-xs font-bold uppercase tracking-widest text-slate-300 hover:text-white transition-all" data-filter="all">Todos</button>
+                <button class="filter-btn px-5 py-2 rounded-xl glass-subtle text-xs font-bold uppercase tracking-widest text-slate-300 hover:text-white transition-all" data-filter="concluido">Concluidos</button>
+                <button class="filter-btn px-5 py-2 rounded-xl glass-subtle text-xs font-bold uppercase tracking-widest text-slate-300 hover:text-white transition-all" data-filter="em_desenvolvimento">Em Desenvolvimento</button>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                                                        <div class="project-card glass-card rounded-2xl overflow-hidden group flex flex-col reveal"
+                         data-status="concluido"
+                         style="transition-delay: 0s;">
+
+                        <!-- Image -->
+                        <div class="relative h-56 sm:h-64 overflow-hidden">
+                            <img src="uploads/proj_6a3e7c21497e38.40445639.jpeg"
+                                 alt="ReciclaVGA"
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1"
+                                 loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/10 to-transparent"></div>
+
+                            <!-- Status Badge -->
+                            <div class="absolute top-4 right-4 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider backdrop-blur-xl border border-white/10
+                                bg-emerald-500/20 text-emerald-400 border-emerald-500/20">
+                                concluido                            </div>
+
+                            <!-- Overlay Actions -->
+                            <div class="absolute inset-0 bg-dark-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                                <a href="projeto_detalhes.html?id=5" class="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-primary hover:text-black transition-all">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-primary transition-colors line-clamp-1">
+                                ReciclaVGA                            </h3>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-4 line-clamp-2 flex-grow">
+                                O ReciclaVGA é uma plataforma mobile colaborativa desenvolvida em Flutter para facilitar o descarte correto de resíduos em Varginha e região. O apl                            </p>
+
+                            <div class="pt-4 border-t border-white/5 flex justify-between items-center">
+                                <a href="projeto_detalhes.html?id=5" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary hover:text-white transition-colors group/link">
+                                    Ver Detalhes
+                                    <i class="fa-solid fa-arrow-right text-[10px] group-hover/link:translate-x-1 transition-transform"></i>
+                                </a>
+                                <span class="text-[10px] text-slate-600 font-mono">
+                                    13/05/2026                                </span>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="project-card glass-card rounded-2xl overflow-hidden group flex flex-col reveal"
+                         data-status="concluido"
+                         style="transition-delay: 0.1s;">
+
+                        <!-- Image -->
+                        <div class="relative h-56 sm:h-64 overflow-hidden">
+                            <img src="uploads/proj_6a04acab8e6158.17669636.png"
+                                 alt="Copa Solidaria Industrial 2026"
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1"
+                                 loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/10 to-transparent"></div>
+
+                            <!-- Status Badge -->
+                            <div class="absolute top-4 right-4 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider backdrop-blur-xl border border-white/10
+                                bg-emerald-500/20 text-emerald-400 border-emerald-500/20">
+                                concluido                            </div>
+
+                            <!-- Overlay Actions -->
+                            <div class="absolute inset-0 bg-dark-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                                <a href="projeto_detalhes.html?id=4" class="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-primary hover:text-black transition-all">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-primary transition-colors line-clamp-1">
+                                Copa Solidaria Industrial 2026                            </h3>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-4 line-clamp-2 flex-grow">
+                                Plataforma oficial de gestão e ranqueamento da gincana da Escola Industrial. Desenvolvido para centralizar o cadastro das turmas e acompanhar, em tem                            </p>
+
+                            <div class="pt-4 border-t border-white/5 flex justify-between items-center">
+                                <a href="projeto_detalhes.html?id=4" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary hover:text-white transition-colors group/link">
+                                    Ver Detalhes
+                                    <i class="fa-solid fa-arrow-right text-[10px] group-hover/link:translate-x-1 transition-transform"></i>
+                                </a>
+                                <span class="text-[10px] text-slate-600 font-mono">
+                                    13/05/2026                                </span>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="project-card glass-card rounded-2xl overflow-hidden group flex flex-col reveal"
+                         data-status="em_desenvolvimento"
+                         style="transition-delay: 0.2s;">
+
+                        <!-- Image -->
+                        <div class="relative h-56 sm:h-64 overflow-hidden">
+                            <img src="uploads/proj_69b42db5018e30.81252780.png"
+                                 alt="InfoIndustrial"
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1"
+                                 loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/10 to-transparent"></div>
+
+                            <!-- Status Badge -->
+                            <div class="absolute top-4 right-4 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider backdrop-blur-xl border border-white/10
+                                bg-amber-500/20 text-amber-400 border-amber-500/20">
+                                em desenvolvimento                            </div>
+
+                            <!-- Overlay Actions -->
+                            <div class="absolute inset-0 bg-dark-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                                <a href="projeto_detalhes.html?id=3" class="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-primary hover:text-black transition-all">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-primary transition-colors line-clamp-1">
+                                InfoIndustrial                            </h3>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-4 line-clamp-2 flex-grow">
+                                O InfoIndustrial é um portal digital moderno e minimalista, focado em centralizar a comunicação oficial e microsserviços para o setor industrial.                             </p>
+
+                            <div class="pt-4 border-t border-white/5 flex justify-between items-center">
+                                <a href="projeto_detalhes.html?id=3" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary hover:text-white transition-colors group/link">
+                                    Ver Detalhes
+                                    <i class="fa-solid fa-arrow-right text-[10px] group-hover/link:translate-x-1 transition-transform"></i>
+                                </a>
+                                <span class="text-[10px] text-slate-600 font-mono">
+                                    13/03/2026                                </span>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="project-card glass-card rounded-2xl overflow-hidden group flex flex-col reveal"
+                         data-status="concluido"
+                         style="transition-delay: 0.3s;">
+
+                        <!-- Image -->
+                        <div class="relative h-56 sm:h-64 overflow-hidden">
+                            <img src="uploads/proj_69b42c1edf2f42.35003805.jpeg"
+                                 alt="StarVote "
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1"
+                                 loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/10 to-transparent"></div>
+
+                            <!-- Status Badge -->
+                            <div class="absolute top-4 right-4 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider backdrop-blur-xl border border-white/10
+                                bg-emerald-500/20 text-emerald-400 border-emerald-500/20">
+                                concluido                            </div>
+
+                            <!-- Overlay Actions -->
+                            <div class="absolute inset-0 bg-dark-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                                <a href="projeto_detalhes.html?id=2" class="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-primary hover:text-black transition-all">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-primary transition-colors line-clamp-1">
+                                StarVote                             </h3>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-4 line-clamp-2 flex-grow">
+                                O Starvote é uma plataforma digital desenvolvida para organizar votações justas em feiras de ciências escolares, permitindo que alunos avaliem os                             </p>
+
+                            <div class="pt-4 border-t border-white/5 flex justify-between items-center">
+                                <a href="projeto_detalhes.html?id=2" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary hover:text-white transition-colors group/link">
+                                    Ver Detalhes
+                                    <i class="fa-solid fa-arrow-right text-[10px] group-hover/link:translate-x-1 transition-transform"></i>
+                                </a>
+                                <span class="text-[10px] text-slate-600 font-mono">
+                                    13/03/2026                                </span>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="project-card glass-card rounded-2xl overflow-hidden group flex flex-col reveal"
+                         data-status="concluido"
+                         style="transition-delay: 0.4s;">
+
+                        <!-- Image -->
+                        <div class="relative h-56 sm:h-64 overflow-hidden">
+                            <img src="uploads/proj_69a9b8a3850632.19328204.png"
+                                 alt="StarVendas - Ecommerce "
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1"
+                                 loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/10 to-transparent"></div>
+
+                            <!-- Status Badge -->
+                            <div class="absolute top-4 right-4 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider backdrop-blur-xl border border-white/10
+                                bg-emerald-500/20 text-emerald-400 border-emerald-500/20">
+                                concluido                            </div>
+
+                            <!-- Overlay Actions -->
+                            <div class="absolute inset-0 bg-dark-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                                <a href="projeto_detalhes.html?id=1" class="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-primary hover:text-black transition-all">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-primary transition-colors line-clamp-1">
+                                StarVendas - Ecommerce                             </h3>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-4 line-clamp-2 flex-grow">
+                                O StarVendas é um e-commerce de alto desempenho que une uma arquitetura robusta em PHP MVC a um design premium com Tailwind CSS. Utilizando SQLite pa                            </p>
+
+                            <div class="pt-4 border-t border-white/5 flex justify-between items-center">
+                                <a href="projeto_detalhes.html?id=1" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary hover:text-white transition-colors group/link">
+                                    Ver Detalhes
+                                    <i class="fa-solid fa-arrow-right text-[10px] group-hover/link:translate-x-1 transition-transform"></i>
+                                </a>
+                                <span class="text-[10px] text-slate-600 font-mono">
+                                    13/03/2026                                </span>
+                            </div>
+                        </div>
+                    </div>
+                                                </div>
+        </div>
+    </section>
+
+    <!-- ===================== CONTATO ===================== -->
+    <section id="contato" class="py-20 lg:py-32 px-4 sm:px-6">
+        <div class="container mx-auto max-w-4xl">
+            <div class="text-left lg:text-center mb-16 space-y-4 reveal">
+                <span class="text-xs font-black uppercase tracking-[0.3em] text-secondary">Fale Comigo</span>
+                <h2 class="text-4xl lg:text-6xl font-black tracking-tighter">Entre em <span class="text-gradient">Contato</span></h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-secondary via-primary to-accent rounded-full lg:mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 reveal">
+                <!-- Info Side -->
+                <div class="space-y-6">
+                    <div class="glass-card rounded-2xl p-6 space-y-6">
+                                                <a href="mailto:zfabiobrronaldo@gmail.com" class="flex items-center gap-4 p-4 rounded-2xl glass-subtle hover:border-primary/30 transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Email</p>
+                                <span class="text-sm text-white group-hover:text-primary transition-colors">zfabiobrronaldo@gmail.com</span>
+                            </div>
+                        </a>
+                                                
+                                                <a href="https://wa.me/5535988442138" target="_blank" class="flex items-center gap-4 p-4 rounded-2xl glass-subtle hover:border-green-500/30 transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center text-green-500 group-hover:scale-110 transition-transform">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-widest text-slate-500">WhatsApp</p>
+                                <span class="text-sm text-white group-hover:text-green-500 transition-colors">Conversar Agora</span>
+                            </div>
+                        </a>
+                        
+                                                <a href="https://www.linkedin.com/in/fabio-lima-rodrigues-941336326" target="_blank" class="flex items-center gap-4 p-4 rounded-2xl glass-subtle hover:border-blue-500/30 transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-500 group-hover:scale-110 transition-transform">
+                                <i class="fa-brands fa-linkedin"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-widest text-slate-500">LinkedIn</p>
+                                <span class="text-sm text-white group-hover:text-blue-500 transition-colors">Acessar Perfil</span>
+                            </div>
+                        </a>
+                                            </div>
+                </div>
+
+                <!-- Form Side -->
+                <div class="glass-card rounded-2xl p-6">
+                    <form id="contactForm" class="space-y-4">
+                        <div>
+                            <input type="text" name="nome" placeholder="Seu Nome" required
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary/50 transition-all">
+                        </div>
+                        <div>
+                            <input type="email" name="email" placeholder="Seu Email" required
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary/50 transition-all">
+                        </div>
+                        <div>
+                            <textarea name="mensagem" placeholder="Sua Mensagem" required rows="4"
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary/50 transition-all resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-primary to-secondary text-white font-bold py-3.5 rounded-xl hover:opacity-90 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Enviar Mensagem
+                        </button>
+                    </form>
+                    <div id="contactSuccess" class="hidden mt-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm text-center font-medium">
+                        <i class="fa-solid fa-check-circle mr-1"></i> Mensagem enviada com sucesso!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- ===================== FOOTER ===================== -->
+    <footer class="border-t border-white/5 bg-dark-950/80 backdrop-blur-2xl pt-16 pb-8 mt-16">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8 mb-12">
+                <div class="text-left lg:text-center">
+                    <h3 class="text-2xl font-black tracking-tighter text-white mb-1">Fabio</h3>
+                    <p class="text-slate-500 text-sm font-medium">Desenvolvedor Full Stack</p>
+                </div>
+                
+                <div class="flex gap-4">
+                                        <a href="https://github.com/fwbiodev7" target="_blank" class="w-10 h-10 rounded-xl glass-subtle flex items-center justify-center text-slate-400 hover:text-white hover:border-primary/50 transition-all hover:-translate-y-1">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                                                            <a href="https://www.linkedin.com/in/fabio-lima-rodrigues-941336326" target="_blank" class="w-10 h-10 rounded-xl glass-subtle flex items-center justify-center text-slate-400 hover:text-white hover:border-blue-500/50 transition-all hover:-translate-y-1">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                                                            <a href="https://instagram.com/fwbio7" target="_blank" class="w-10 h-10 rounded-xl glass-subtle flex items-center justify-center text-slate-400 hover:text-white hover:border-pink-500/50 transition-all hover:-translate-y-1">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                                    </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-600 text-xs font-medium">
+                    &copy; 2026 Fabio. Todos os direitos reservados.
+                </p>
+                <p class="text-slate-700 text-xs font-mono">
+                    Feito com <i class="fa-solid fa-heart text-red-500/50 text-[8px]"></i> PHP + SQLite + Tailwind
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts Extraídos -->
+    <script src="assets/js/lightning.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

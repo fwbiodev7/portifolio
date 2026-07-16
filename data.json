@@ -1,0 +1,164 @@
+{
+    "perfil": {
+        "id": 1,
+        "nome": "Fabio",
+        "descricao": "Olá! Sou um desenvolvedor focado em criar soluções incríveis, modernas e performáticas.",
+        "foto": "1777989745_24101fc72a.jpeg",
+        "subtitulo": "Desenvolvedor Full Stack",
+        "github": "https:\/\/github.com\/fwbiodev7",
+        "instagram": "https:\/\/instagram.com\/fwbio7",
+        "linkedin": "https:\/\/www.linkedin.com\/in\/fabio-lima-rodrigues-941336326",
+        "email": "zfabiobrronaldo@gmail.com",
+        "whatsapp": "+55 (35) 98844-2138"
+    },
+    "habilidades": [
+        {
+            "id": 3,
+            "nome": "React \/ Next.js",
+            "nivel": 80,
+            "categoria": "frontend",
+            "icon": "fa-brands fa-react",
+            "ordem": 3
+        },
+        {
+            "id": 4,
+            "nome": "HTML5 \/ CSS3",
+            "nivel": 95,
+            "categoria": "frontend",
+            "icon": "fa-brands fa-html5",
+            "ordem": 4
+        },
+        {
+            "id": 5,
+            "nome": "Tailwind CSS",
+            "nivel": 88,
+            "categoria": "frontend",
+            "icon": "fa-solid fa-brush",
+            "ordem": 5
+        },
+        {
+            "id": 6,
+            "nome": "SQLite \/ MySQL",
+            "nivel": 75,
+            "categoria": "backend",
+            "icon": "fa-database",
+            "ordem": 6
+        },
+        {
+            "id": 7,
+            "nome": "Git \/ GitHub",
+            "nivel": 85,
+            "categoria": "tools",
+            "icon": "fa-brands fa-github",
+            "ordem": 7
+        },
+        {
+            "id": 8,
+            "nome": "Node.js",
+            "nivel": 70,
+            "categoria": "backend",
+            "icon": "fa-brands fa-node-js",
+            "ordem": 8
+        }
+    ],
+    "experiencias": [
+        {
+            "id": 1,
+            "titulo": "Formação Técnica",
+            "subtitulo": "Desenvolvimento de Sistemas",
+            "periodo": "2024 - 2026",
+            "descricao": "Formação Técnica com foco em desenvolvimento web, banco de dados e engenharia de software.",
+            "ordem": 1
+        },
+        {
+            "id": 2,
+            "titulo": "Primeiro Projeto Full Stack",
+            "subtitulo": "Sistema de Ecommerce",
+            "periodo": "2025",
+            "descricao": "Desenvolvimento de um sistema ecommerce completo com PHP, MySQL e Tailwind CSS com painel administrativo.",
+            "ordem": 2
+        },
+        {
+            "id": 3,
+            "titulo": "Sistema Complexo ",
+            "subtitulo": "Redesign Completo e Criação de Novas Funcionalidades",
+            "periodo": "2025",
+            "descricao": "Nova versao do StarVote que contia bastante erros de backend, e novo design feito com IA , e criação de novas funções de pesquisa e QRcode",
+            "ordem": 3
+        }
+    ],
+    "projetos": [
+        {
+            "id": 5,
+            "nome": "ReciclaVGA",
+            "descricao": "O ReciclaVGA é uma plataforma mobile colaborativa desenvolvida em Flutter para facilitar o descarte correto de resíduos em Varginha e região. O aplicativo mapeia pontos de coleta para diversos materiais — como eletrônicos, óleo e recicláveis — integrando busca inteligente, instruções de descarte e navegação via Google Maps. Um projeto focado em promover a economia circular e a conscientização ambiental de forma simples, rápida e eficiente.Desenvolvido por Fabio(eu) e João Pedro Matias",
+            "foto": "proj_6a3e7c21497e38.40445639.jpeg",
+            "status": "concluido",
+            "data_criacao": "2026-05-13 17:07:13",
+            "descricao_longa": "",
+            "github_url": "",
+            "demo_url": "",
+            "tecnologias": [
+                "Flutter"
+            ],
+            "imagens": [
+                "proj_extra_6a43cebfec1232.53730894.jpeg",
+                "proj_extra_6a43cebfed4d57.00760338.jpeg",
+                "proj_extra_6a43cebfee8ed3.78019135.jpeg",
+                "proj_extra_6a43cebfef73e9.50473414.jpeg"
+            ]
+        },
+        {
+            "id": 4,
+            "nome": "Copa Solidaria Industrial 2026",
+            "descricao": "Plataforma oficial de gestão e ranqueamento da gincana da Escola Industrial. Desenvolvido para centralizar o cadastro das turmas e acompanhar, em tempo real, a pontuação das atividades sociais e ambientais. Um projeto idealizado pelo Professor Rodrigo e realizado pelos alunos Fabio(eu) e João Pedro Matias.",
+            "foto": "proj_6a04acab8e6158.17669636.png",
+            "status": "concluido",
+            "data_criacao": "2026-05-13 16:54:03",
+            "descricao_longa": "",
+            "github_url": "https:\/\/github.com\/fwbiodev7\/copa-sustentavel-site",
+            "demo_url": "https:\/\/fwbiodev7.github.io\/copa-sustentavel-site\/",
+            "tecnologias": [],
+            "imagens": []
+        },
+        {
+            "id": 3,
+            "nome": "InfoIndustrial",
+            "descricao": "O InfoIndustrial é um portal digital moderno e minimalista, focado em centralizar a comunicação oficial e microsserviços para o setor industrial. Com um design em dark mode que prioriza a clareza, a plataforma integra seções estratégicas como \"Recados da Direção\" e um feed de dados em tempo real, destacando-se pela ênfase em integridade e tecnologia escalável para o ambiente corporativo.",
+            "foto": "proj_69b42db5018e30.81252780.png",
+            "status": "em desenvolvimento",
+            "data_criacao": "2026-03-13 15:31:01",
+            "descricao_longa": "",
+            "github_url": "",
+            "demo_url": "",
+            "tecnologias": [],
+            "imagens": []
+        },
+        {
+            "id": 2,
+            "nome": "StarVote ",
+            "descricao": "O Starvote é uma plataforma digital desenvolvida para organizar votações justas em feiras de ciências escolares, permitindo que alunos avaliem os projetos de seus colegas\r\n. Atualmente, o sistema passa por uma reprogramação completa em PHP com arquitetura MVC para corrigir falhas técnicas da versão de 2024\r\n. A nova versão inclui funcionalidades como leitor de QR Code integrado e estruturas de dados otimizadas para garantir maior eficiência",
+            "foto": "proj_69b42c1edf2f42.35003805.jpeg",
+            "status": "concluido",
+            "data_criacao": "2026-03-13 15:24:14",
+            "descricao_longa": "",
+            "github_url": "",
+            "demo_url": "https:\/\/starvote.com.br\/",
+            "tecnologias": [],
+            "imagens": []
+        },
+        {
+            "id": 1,
+            "nome": "StarVendas - Ecommerce ",
+            "descricao": "O StarVendas é um e-commerce de alto desempenho que une uma arquitetura robusta em PHP MVC a um design premium com Tailwind CSS. Utilizando SQLite para garantir agilidade e portabilidade, o projeto foca em um código limpo, escalável e visualmente sofisticado com modo escuro nativo. É uma demonstração técnica de como integrar performance back-end e uma experiência de usuário fluida em uma solução de vendas profissional e moderna.",
+            "foto": "proj_69a9b8a3850632.19328204.png",
+            "status": "concluido",
+            "data_criacao": "2026-03-13 13:33:20",
+            "descricao_longa": "",
+            "github_url": "",
+            "demo_url": "",
+            "tecnologias": [],
+            "imagens": []
+        }
+    ]
+}

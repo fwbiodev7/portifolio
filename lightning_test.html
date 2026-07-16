@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Lightning Test</title>
+<style>
+  body { background: #0a0a0f; display: flex; gap: 24px; flex-wrap: wrap; padding: 60px; font-family: sans-serif; }
+  .glass-card {
+    width: 220px; height: 120px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: bold; cursor: pointer;
+    position: relative;
+  }
+  .filter-btn {
+    padding: 10px 20px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    color: #ccc; cursor: pointer;
+    position: relative;
+  }
+  #log { color: #4ade80; font-family: monospace; font-size: 13px; margin-top: 20px; width: 100%; }
+</style>
+</head>
+<body>
+
+<div class="glass-card">Card 1</div>
+<div class="glass-card">Card 2</div>
+<button class="filter-btn">Filter Button</button>
+
+<div id="log">Passe o mouse sobre os elementos acima...</div>
+
+<script>
+// inline tiny log
+const log = document.getElementById('log');
+const origConsoleError = console.error;
+console.error = function(...args) { log.textContent += '\n[ERROR] ' + args.join(' '); origConsoleError(...args); };
+window.onerror = function(msg, src, line) { log.textContent += '\n[JS ERROR] ' + msg + ' @ line ' + line; };
+</script>
+
+<!-- Load the actual lightning script -->
+<script src="assets/js/lightning.js"></script>
+
+<script>
+// After lightning initializes, confirm elements were found
+document.addEventListener('DOMContentLoaded', () => {
+  const cards = document.querySelectorAll('.glass-card, .filter-btn');
+  log.textContent = 'Encontrados ' + cards.length + ' elementos. Passe o mouse para testar o lightning!';
+  cards.forEach(el => {
+    el.addEventListener('mouseenter', () => { log.textContent = '✅ mouseenter em: ' + (el.textContent.trim() || el.tagName); });
+    el.addEventListener('mouseleave', () => { log.textContent += ' → mouseleave (fade-out)'; });
+  });
+});
+</script>
+</body>
+</html>
