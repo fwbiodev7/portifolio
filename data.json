@@ -89,6 +89,21 @@
     ],
     "projetos": [
         {
+            "id": 6,
+            "nome": "StudyFlow IA - Enem",
+            "descricao": "ENEM StudyFlow AI é um app que gera cronogramas de estudo personalizados por Inteligência Artificial, ajudando estudantes a se organizarem e manterem consistência na preparação para o ENEM — sem complicação.",
+            "foto": "proj_6a9b056e19f5d9.32846642.png",
+            "status": "em desenvolvimento",
+            "data_criacao": "2026-09-04 17:51:51",
+            "descricao_longa": "ENEM StudyFlow AI é uma solução mobile inteligente que resolve os principais desafios enfrentados pelos 4 milhões de inscritos do ENEM todo ano: falta de organização, planos genéricos e inconsistência nos estudos.\r\n\r\nO app funciona de forma simples: o estudante informa suas matérias e horários disponíveis, e a IA do Google Gemini gera automaticamente um cronograma personalizado. Além disso, oferece notificações automáticas 15 minutos antes de cada bloco de estudo, resumos gerados por IA e sugestões de vídeo-aulas para cada tópico.\r\n\r\nDesenvolvido em Flutter\/Dart com integração da Google Gemini API, o app combina uma interface moderna e intuitiva com o poder da IA generativa. Tudo funciona localmente no dispositivo (com shared_preferences), garantindo privacidade e continuidade dos dados. Em menos de 2 minutos, o estudante sai do zero e tem um plano de estudos completo, sem tutoriais longos ou configurações complexas.",
+            "github_url": "https:\/\/github.com\/fwbiodev7\/enem_studyflow_ai",
+            "demo_url": "",
+            "tecnologias": [],
+            "imagens": [
+                "proj_extra_6a9b053703e933.42772894.jpg"
+            ]
+        },
+        {
             "id": 5,
             "nome": "ReciclaVGA",
             "descricao": "O ReciclaVGA é uma plataforma mobile colaborativa desenvolvida em Flutter para facilitar o descarte correto de resíduos em Varginha e região. O aplicativo mapeia pontos de coleta para diversos materiais — como eletrônicos, óleo e recicláveis — integrando busca inteligente, instruções de descarte e navegação via Google Maps. Um projeto focado em promover a economia circular e a conscientização ambiental de forma simples, rápida e eficiente.Desenvolvido por Fabio(eu) e João Pedro Matias",

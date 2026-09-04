@@ -73,38 +73,64 @@
                 </div>
             </nav>
 
-            <!-- Mobile Menu Toggle -->
-            <button id="menuToggle" class="lg:hidden relative z-[70] w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex flex-col justify-center items-center gap-[5px] text-white hover:bg-white/10 transition-all group" aria-expanded="false" aria-controls="mobileMenu" aria-label="Alternar menu">
-                <span class="w-5 h-[2px] bg-current rounded-full transition-transform duration-300 origin-center group-[.is-active]:translate-y-[7px] group-[.is-active]:rotate-45"></span>
-                <span class="w-5 h-[2px] bg-current rounded-full transition-opacity duration-300 origin-center group-[.is-active]:opacity-0"></span>
-                <span class="w-5 h-[2px] bg-current rounded-full transition-transform duration-300 origin-center group-[.is-active]:-translate-y-[7px] group-[.is-active]:-rotate-45"></span>
+            <!-- Mobile Menu Toggle Button (Sleek, glowing, visible on mobile & tablet < 1024px) -->
+            <button id="sidebarToggleBtn" class="flex lg:hidden items-center justify-center w-10 h-10 rounded-xl bg-slate-900/80 border border-white/10 text-cyan-400 hover:text-white transition-all shadow-lg active:scale-95" aria-label="Abrir Menu">
+                <i class="fa-solid fa-bars text-lg"></i>
             </button>
         </div>
     </header>
 
-    <!-- Mobile Menu -->
-    <nav id="mobileMenu" aria-hidden="true" class="fixed top-0 right-0 w-80 max-w-full h-full z-[60] bg-dark-900/95 backdrop-blur-xl border-l border-white/10 p-8 pt-24 flex flex-col gap-6 transform translate-x-full transition-transform duration-300 ease-in-out">
-        <a href="#sobre" class="mobile-link text-lg font-semibold text-gray-300 hover:text-white transition-colors border-b border-white/5 pb-3">Sobre</a>
-        <a href="#habilidades" class="mobile-link text-lg font-semibold text-gray-300 hover:text-white transition-colors border-b border-white/5 pb-3">Habilidades</a>
-        <a href="#experiencia" class="mobile-link text-lg font-semibold text-gray-300 hover:text-white transition-colors border-b border-white/5 pb-3">Experiência</a>
-        <a href="#projetos" class="mobile-link text-lg font-semibold text-gray-300 hover:text-white transition-colors border-b border-white/5 pb-3">Projetos</a>
-        <a href="#contato" class="mobile-link text-lg font-semibold text-gray-300 hover:text-white transition-colors border-b border-white/5 pb-3">Contato</a>
-        <div class="mt-auto pt-6 flex gap-3">
-            <?php if (!empty($github)): ?>
-            <a href="<?php echo htmlspecialchars($github); ?>" target="_blank" class="flex-1 py-3 rounded-xl bg-white/5 border border-white/10 text-center text-slate-300 hover:text-white hover:bg-white/10 transition-all">
-                <i class="fa-brands fa-github"></i>
-            </a>
-            <?php endif; ?>
-            <?php if (!empty($instagram)): ?>
-            <a href="<?php echo htmlspecialchars($instagram); ?>" target="_blank" class="flex-1 py-3 rounded-xl bg-white/5 border border-white/10 text-center text-slate-300 hover:text-white hover:bg-white/10 transition-all">
-                <i class="fa-brands fa-instagram"></i>
-            </a>
-            <?php endif; ?>
-            <?php if (!empty($perfil['whatsapp'])): ?>
-            <a href="https://wa.me/<?php echo preg_replace('/\D/', '', $perfil['whatsapp']); ?>" target="_blank" class="flex-1 py-3 rounded-xl bg-white/5 border border-white/10 text-center text-slate-300 hover:text-white hover:bg-white/10 transition-all">
-                <i class="fa-brands fa-whatsapp"></i>
-            </a>
-            <?php endif; ?>
+    <!-- Sidebar Backdrop Overlay -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- ===================== RESPONSIVE SIDEBAR (Image 1 @ilmah) ===================== -->
+    <aside id="appSidebar" class="sidebar" aria-label="Navegação Lateral">
+        <div class="logo_content">
+            <div class="logo_brand">
+                <div class="logo_icon">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+            </div>
+            <button id="sidebarCloseBtn" class="sidebar-close-btn" aria-label="Fechar Menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
         </div>
-    </nav>
-    <div id="menuOverlay" class="fixed inset-0 bg-black/50 z-[55] opacity-0 pointer-events-none transition-opacity duration-300 ease-in-out"></div>
+        <ul class="nav_list">
+            <li>
+                <a href="#" class="active" title="Início">
+                    <i class="fa-solid fa-house"></i>
+                    <span class="links_name">Início</span>
+                </a>
+            </li>
+            <li>
+                <a href="#sobre" title="Sobre">
+                    <i class="fa-solid fa-user"></i>
+                    <span class="links_name">Sobre</span>
+                </a>
+            </li>
+            <li>
+                <a href="#habilidades" title="Habilidades">
+                    <i class="fa-solid fa-code"></i>
+                    <span class="links_name">Habilidades</span>
+                </a>
+            </li>
+            <li>
+                <a href="#experiencia" title="Experiência">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span class="links_name">Experiência</span>
+                </a>
+            </li>
+            <li>
+                <a href="#projetos" title="Projetos">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span class="links_name">Projetos</span>
+                </a>
+            </li>
+            <li>
+                <a href="#contato" title="Contato">
+                    <i class="fa-solid fa-comment-dots"></i>
+                    <span class="links_name">Contato</span>
+                </a>
+            </li>
+        </ul>
+    </aside>

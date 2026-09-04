@@ -3,6 +3,7 @@ module.exports = {
   darkMode: 'class',
   content: [
     "./*.php",
+    "./*.html",
     "./includes/**/*.php",
     "./assets/js/**/*.js"
   ],

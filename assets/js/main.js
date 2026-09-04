@@ -299,8 +299,229 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    initResponsiveSidebar();
+    initContactDock();
     initParticles();
 });
+
+// =======================================================
+// Responsive SideBar (Drawer with backdrop & ScrollSpy)
+// =======================================================
+function initResponsiveSidebar() {
+    const sidebar = document.getElementById('appSidebar');
+    if (!sidebar) return;
+
+    const backdrop = document.getElementById('sidebarBackdrop');
+    const toggleBtn = document.getElementById('sidebarToggleBtn') || document.getElementById('menuToggle');
+    const closeBtn = document.getElementById('sidebarCloseBtn');
+    const navLinks = sidebar.querySelectorAll('.nav_list a');
+
+    let sidebarOpen = false;
+
+    function openSidebar() {
+        sidebarOpen = true;
+        sidebar.classList.add('mobile-open');
+        if (backdrop) backdrop.classList.add('active');
+        document.body.style.overflow = window.innerWidth < 1024 ? 'hidden' : '';
+    }
+
+    function closeSidebar() {
+        sidebarOpen = false;
+        sidebar.classList.remove('mobile-open');
+        if (backdrop) backdrop.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // Toggle button in header
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (sidebarOpen) {
+                closeSidebar();
+            } else {
+                openSidebar();
+            }
+        });
+    }
+
+    // Close button inside sidebar
+    if (closeBtn) {
+        closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeSidebar();
+        });
+    }
+
+    // Backdrop click closes sidebar
+    if (backdrop) {
+        backdrop.addEventListener('click', () => {
+            closeSidebar();
+        });
+    }
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebarOpen) {
+            closeSidebar();
+        }
+    });
+
+    // Close sidebar when clicking outside on mobile
+    document.addEventListener('pointerdown', (e) => {
+        if (sidebarOpen && !sidebar.contains(e.target) && (!toggleBtn || !toggleBtn.contains(e.target))) {
+            closeSidebar();
+        }
+    });
+
+    // Smooth scroll for sidebar links and auto close
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            const targetId = link.getAttribute('href');
+            if (targetId && targetId.startsWith('#')) {
+                if (targetId === '#') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    closeSidebar();
+                    return;
+                }
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    closeSidebar();
+                }
+            } else {
+                closeSidebar();
+            }
+        });
+    });
+
+    // ScrollSpy to update active state as user scrolls
+    const sections = [];
+    navLinks.forEach(link => {
+        const id = link.getAttribute('href');
+        if (id && id.startsWith('#') && id.length > 1) {
+            const sec = document.querySelector(id);
+            if (sec) sections.push({ id, el: sec, link });
+        }
+    });
+
+    function updateActiveNav() {
+        const scrollPos = window.scrollY + window.innerHeight * 0.35;
+        let currentSection = null;
+
+        for (let i = sections.length - 1; i >= 0; i--) {
+            if (scrollPos >= sections[i].el.offsetTop) {
+                currentSection = sections[i];
+                break;
+            }
+        }
+
+        sections.forEach(item => item.link.classList.remove('active'));
+        if (currentSection) {
+            currentSection.link.classList.add('active');
+        } else if (window.scrollY < 200 && navLinks[0]) {
+            // Near the top
+            navLinks[0].classList.add('active');
+        }
+    }
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
+}
+
+// =======================================================
+// Contact Dock 3D Keyboard Animation
+// =======================================================
+function initContactDock() {
+    const dockContainer = document.querySelector('.dock-container');
+    const casing = document.querySelector('.dock-casing');
+    if (!dockContainer || !casing) return;
+
+    const keys = Array.from(casing.querySelectorAll('.key'));
+    if (!keys.length) return;
+
+    let activeIndex = -1;
+
+    function updateKeys(hoveredIdx) {
+        keys.forEach((key, idx) => {
+            if (hoveredIdx === -1) {
+                // Estado de repouso (Flat 2D)
+                key.style.setProperty('--s', '1');
+                key.style.setProperty('--y', '0px');
+                key.style.setProperty('--z', '0px');
+                key.style.setProperty('--r', '0deg');
+                key.style.setProperty('--glow-opacity', '0');
+                key.style.setProperty('--z-index', '1');
+                key.classList.remove('is-active');
+            } else if (idx === hoveredIdx) {
+                // Tecla diretamente em foco (Flat 2D com leve elevação)
+                key.style.setProperty('--s', '1.06');
+                key.style.setProperty('--y', '-5px');
+                key.style.setProperty('--z', '0px');
+                key.style.setProperty('--r', '180deg');
+                key.style.setProperty('--glow-opacity', '0.9');
+                key.style.setProperty('--z-index', '10');
+                key.classList.add('is-active');
+            } else {
+                // Efeito suave nos vizinhos (Flat 2D)
+                const distance = Math.abs(idx - hoveredIdx);
+                if (distance === 1) {
+                    key.style.setProperty('--s', '1.02');
+                    key.style.setProperty('--y', '-2px');
+                    key.style.setProperty('--z', '0px');
+                    key.style.setProperty('--r', '0deg');
+                    key.style.setProperty('--glow-opacity', '0.15');
+                    key.style.setProperty('--z-index', '5');
+                    key.classList.remove('is-active');
+                } else {
+                    key.style.setProperty('--s', '1');
+                    key.style.setProperty('--y', '0px');
+                    key.style.setProperty('--z', '0px');
+                    key.style.setProperty('--r', '0deg');
+                    key.style.setProperty('--glow-opacity', '0');
+                    key.style.setProperty('--z-index', '1');
+                    key.classList.remove('is-active');
+                }
+            }
+        });
+    }
+
+    // Cada tecla gerencia seu hover diretamente
+    keys.forEach((key, idx) => {
+        key.addEventListener('mouseenter', () => {
+            activeIndex = idx;
+            updateKeys(idx);
+        });
+
+        // Touch support
+        key.addEventListener('touchstart', (e) => {
+            if (activeIndex !== idx) {
+                e.preventDefault();
+                activeIndex = idx;
+                updateKeys(idx);
+            }
+        }, { passive: false });
+    });
+
+    casing.addEventListener('mouseleave', () => {
+        activeIndex = -1;
+        updateKeys(-1);
+    });
+
+    dockContainer.addEventListener('mouseleave', () => {
+        activeIndex = -1;
+        updateKeys(-1);
+    });
+
+    // Fechar ao tocar fora no mobile
+    document.addEventListener('touchstart', (e) => {
+        if (!casing.contains(e.target)) {
+            activeIndex = -1;
+            updateKeys(-1);
+        }
+    });
+}
 
 // Network Particles Background
 function initParticles() {

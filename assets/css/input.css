@@ -372,49 +372,511 @@
         pointer-events: none;
         z-index: 2;
     }
-
 }
+
+
+    /* =================================================================
+       RESPONSIVE SIDEBAR (Based on user reference Image 1 @ilmah)
+       - On Desktop (>= 1024px): Top nav is primary; sidebar toggleable if needed
+       - On Mobile/Tablet (< 1024px): Hidden off-screen by default (NO CONTENT OVERLAP)
+       - Opens via header toggle button with frosted glass backdrop blur
+       ================================================================= */
+
+    /* Backdrop overlay when sidebar is open on mobile */
+    .sidebar-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(3, 7, 18, 0.7);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        z-index: 70;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .sidebar-backdrop.active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* Floating Capsule Sidebar */
+    .sidebar {
+        position: fixed;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%) translateX(-140%);
+        z-index: 80;
+        width: 220px;
+        border-radius: 28px;
+        padding: 16px 12px;
+        overflow: hidden;
+        background: rgba(10, 16, 32, 0.95);
+        backdrop-filter: blur(28px) saturate(1.4);
+        -webkit-backdrop-filter: blur(28px) saturate(1.4);
+        border: 1px solid rgba(56, 189, 248, 0.28);
+        box-shadow:
+            0 20px 50px rgba(0, 0, 0, 0.85),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+            0 0 24px rgba(21, 217, 255, 0.12);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                    opacity 0.3s ease,
+                    box-shadow 0.35s ease;
+    }
+
+    /* When open on mobile / tablet or toggled */
+    .sidebar.mobile-open,
+    .sidebar.desktop-open {
+        transform: translateY(-50%) translateX(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* Header inside sidebar (Logo + Name + Close button) */
+    .sidebar .logo_content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 4px 6px 14px 6px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        margin-bottom: 10px;
+        width: 100%;
+    }
+
+    .sidebar .logo_brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .sidebar .logo_icon {
+        min-width: 32px;
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #38bdf8 0%, #8b5cf6 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+        font-size: 13px;
+        box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+        flex-shrink: 0;
+    }
+
+    .sidebar .logo_name {
+        font-weight: 800;
+        font-size: 15px;
+        letter-spacing: -0.02em;
+        color: #f1f5f9;
+        -webkit-text-fill-color: #f1f5f9;
+        white-space: nowrap;
+    }
+
+    .sidebar .sidebar-close-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #94a3b8;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .sidebar .sidebar-close-btn:hover {
+        background: rgba(239, 68, 68, 0.2);
+        color: #f87171;
+        border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    /* Nav list inside sidebar */
+    .sidebar .nav_list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+    }
+
+    .sidebar .nav_list li {
+        list-style: none;
+        margin: 0;
+    }
+
+    .sidebar .nav_list li a {
+        display: flex;
+        align-items: center;
+        height: 42px;
+        border-radius: 14px;
+        text-decoration: none;
+        padding: 0 12px;
+        color: #94a3b8 !important;
+        -webkit-text-fill-color: #94a3b8 !important;
+        background: transparent !important;
+        border: 1px solid transparent;
+        transition: all 0.22s ease;
+        white-space: nowrap;
+        gap: 12px;
+    }
+
+    .sidebar .nav_list li a:hover {
+        color: #f1f5f9 !important;
+        -webkit-text-fill-color: #f1f5f9 !important;
+        background: rgba(255, 255, 255, 0.07) !important;
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar .nav_list li a.active {
+        color: #38bdf8 !important;
+        -webkit-text-fill-color: #38bdf8 !important;
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(139, 92, 246, 0.12) 100%) !important;
+        border-color: rgba(56, 189, 248, 0.35);
+        box-shadow: 0 4px 16px rgba(56, 189, 248, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar .nav_list li a i {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-width: 24px !important;
+        width: 24px !important;
+        height: 24px !important;
+        font-size: 16px !important;
+        color: #38bdf8 !important;
+        -webkit-text-fill-color: #38bdf8 !important;
+        background: none !important;
+        -webkit-background-clip: unset !important;
+        background-clip: unset !important;
+        filter: none !important;
+        transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .sidebar .nav_list li a:hover i {
+        transform: scale(1.2);
+        color: #22d3ee !important;
+        -webkit-text-fill-color: #22d3ee !important;
+    }
+
+    .sidebar .nav_list li a.active i {
+        color: #22d3ee !important;
+        -webkit-text-fill-color: #22d3ee !important;
+        filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.8)) !important;
+    }
+
+    .sidebar .nav_list li a .links_name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #cbd5e1 !important;
+        -webkit-text-fill-color: #cbd5e1 !important;
+        background: none !important;
+    }
+
+    .sidebar .nav_list li a:hover .links_name,
+    .sidebar .nav_list li a.active .links_name {
+        color: #f8fafc !important;
+        -webkit-text-fill-color: #f8fafc !important;
+    }
+
+    /* =======================================================
+       CONTACT DOCK FLAT 2D ("CONTATO") - FULL CONTAINER WIDTH
+       Matches the exact width and rounded aesthetic of the
+       contact cards grid below.
+       ======================================================= */
+    .dock-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 1rem 0 2.5rem;
+    }
+
+    /* Modern flat glass dock casing matching the exact width of the cards below */
+    .dock-casing {
+        position: relative;
+        width: 100%;
+        background: rgba(15, 23, 42, 0.4);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 1.5rem;
+        padding: 14px 18px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4), 0 0 20px rgba(56, 189, 248, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: visible;
+        box-sizing: border-box;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .dock-casing:hover {
+        border-color: rgba(56, 189, 248, 0.25);
+        box-shadow: 0 12px 35px -5px rgba(0, 0, 0, 0.5), 0 0 24px rgba(56, 189, 248, 0.1);
+    }
+
+    /* Flat inner key tray spanning full width with responsive grid */
+    .dock-keys {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 12px;
+        width: 100%;
+        list-style: none;
+        margin: 0;
+        padding: 8px 10px;
+        background: rgba(3, 7, 18, 0.4);
+        border-radius: 1.25rem;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        box-sizing: border-box;
+    }
+
+    /* Individual Key item (Flat 2D, responsive grid cell) */
+    .key {
+        position: relative;
+        width: 100%;
+        height: 76px;
+        list-style: none;
+        z-index: var(--z-index, 1);
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .key_hit {
+        display: block;
+        position: relative;
+        width: 100%;
+        height: 100%;
+        text-decoration: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        outline: none;
+        cursor: pointer;
+    }
+
+    /* Flat subtle aura behind key */
+    .key__glow {
+        position: absolute;
+        inset: -2px;
+        border-radius: 14px;
+        background: var(--brand, #38bdf8);
+        filter: blur(12px);
+        opacity: var(--glow-opacity, 0);
+        transition: opacity 0.25s ease;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    /* Key cap body (Flat 2D flip with zero Z-extrusion) */
+    .key__cap {
+        display: block !important;
+        position: relative;
+        width: 100% !important;
+        height: 100% !important;
+        border-radius: 14px;
+        transform-style: preserve-3d;
+        transform-origin: 50% 50%;
+        transform: translate3d(0, var(--y, 0px), 0px) scale(var(--s, 1)) rotateY(var(--r, 0deg));
+        transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* Shared properties between front and back faces */
+    .key__face {
+        position: absolute;
+        inset: 0;
+        width: 100% !important;
+        height: 100% !important;
+        border-radius: 14px;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        box-sizing: border-box;
+    }
+
+    /* FRONT FACE: Flat, sleek dark glass letter tile */
+    .key__face--letter {
+        background: rgba(22, 30, 49, 0.85) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+        font-family: 'JetBrains Mono', monospace !important;
+        font-weight: 800 !important;
+        font-size: 24px !important;
+        color: #f1f5f9 !important;
+        -webkit-text-fill-color: #f1f5f9 !important;
+        background-clip: unset !important;
+        -webkit-background-clip: unset !important;
+        text-shadow: none !important;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    /* BACK FACE: Flat, clean high-contrast card face */
+    .key__face--icon {
+        background: #ffffff !important;
+        transform: rotateY(180deg);
+        border: 1px solid rgba(255, 255, 255, 0.9) !important;
+        box-shadow: 0 6px 18px var(--brand, rgba(56, 189, 248, 0.35)), 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+    }
+
+    /* Flat brand icons inside back face */
+    .key__face--icon i,
+    .dock-casing .key__face--icon i,
+    .dock-casing .key .key__face--icon i {
+        display: block !important;
+        font-size: 26px !important;
+        background: none !important;
+        background-image: none !important;
+        -webkit-background-clip: unset !important;
+        background-clip: unset !important;
+        -webkit-text-fill-color: var(--brand-icon, #0f172a) !important;
+        color: var(--brand-icon, #0f172a) !important;
+        filter: none !important;
+        text-shadow: none !important;
+    }
+
+    /* Tooltip speech bubble */
+    .key__tip {
+        position: absolute;
+        bottom: calc(100% + 12px);
+        left: 50%;
+        transform: translateX(-50%) translateY(4px);
+        background: rgba(10, 16, 30, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 8px;
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+        z-index: 50;
+        color: #f8fafc !important;
+        -webkit-text-fill-color: #f8fafc !important;
+        background-clip: unset !important;
+        -webkit-background-clip: unset !important;
+    }
+
+    .key__tip::after {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 5px solid transparent;
+        border-top-color: rgba(10, 16, 30, 0.95);
+    }
+
+    /* Flat hover and active fallback for pure CSS */
+    .key:hover .key__cap,
+    .key.is-active .key__cap {
+        transform: translateY(-5px) scale(1.05) rotateY(180deg);
+    }
+
+    .key:hover .key__glow,
+    .key.is-active .key__glow {
+        opacity: 0.75;
+    }
+
+    .key:hover .key__tip,
+    .key.is-active .key__tip {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive scaling for tablet & mobile */
+    @media (max-width: 840px) {
+        .dock-casing {
+            padding: 12px 14px;
+        }
+        .dock-keys {
+            gap: 8px;
+            padding: 6px 8px;
+        }
+        .key {
+            height: 62px;
+        }
+        .key__face--letter {
+            font-size: 20px !important;
+        }
+        .key__face--icon i,
+        .dock-casing .key__face--icon i,
+        .dock-casing .key .key__face--icon i {
+            font-size: 22px !important;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .dock-casing {
+            padding: 8px 10px;
+            border-radius: 18px;
+        }
+        .dock-keys {
+            gap: 6px;
+            padding: 4px;
+            border-radius: 14px;
+        }
+        .key {
+            height: 48px;
+        }
+        .key__face--letter {
+            font-size: 16px !important;
+            border-radius: 10px !important;
+        }
+        .key__face--icon {
+            border-radius: 10px !important;
+        }
+        .key__face--icon i,
+        .dock-casing .key__face--icon i,
+        .dock-casing .key .key__face--icon i {
+            font-size: 18px !important;
+        }
+    }
+
+    @media (max-width: 380px) {
+        .dock-casing {
+            padding: 6px;
+            border-radius: 14px;
+        }
+        .dock-keys {
+            gap: 3px;
+            padding: 2px;
+            border-radius: 10px;
+        }
+        .key {
+            height: 42px;
+        }
+        .key__face--letter {
+            font-size: 13px !important;
+            border-radius: 8px !important;
+        }
+        .key__face--icon {
+            border-radius: 8px !important;
+        }
+        .key__face--icon i,
+        .dock-casing .key__face--icon i,
+        .dock-casing .key .key__face--icon i {
+            font-size: 15px !important;
+        }
+    }
+
 
 @keyframes gradientShift {
     0%, 100% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
 }
 
-@layer utilities {
-    .text-primary,
-    .text-secondary,
-    .text-accent {
-        background: var(--chrome-electric-text);
-        background-size: 220% 220%;
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        color: transparent;
-        text-shadow: 0 0 10px rgba(21, 217, 255, 0.32), 0 0 18px rgba(124, 58, 237, 0.22);
-    }
 
-    nav a,
-    .mobile-link,
-    a.text-primary {
-        background: var(--chrome-electric-text);
-        background-size: 220% 220%;
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent !important;
-        color: transparent !important;
-        text-shadow: 0 0 8px rgba(21, 217, 255, 0.24), 0 0 16px rgba(124, 58, 237, 0.16);
-    }
-
-    .bg-gradient-to-r.from-primary.to-secondary,
-    .bg-gradient-to-r.from-primary.via-secondary.to-accent,
-    .bg-gradient-to-r.from-secondary.via-primary.to-accent,
-    .bg-gradient-to-r.from-accent.via-primary.to-secondary,
-    .bg-gradient-to-br.from-primary.to-secondary,
-    .bg-gradient-to-br.from-primary.via-secondary.to-accent,
-    button[type="submit"],
-    .filter-btn.active {
-        -webkit-text-fill-color: transparent !important;
-        color: transparent !important;
-        -webkit-text-stroke: 0.25px rgba(255, 255, 255, 0.82);
-    }
-}

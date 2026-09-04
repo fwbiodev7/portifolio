@@ -63,37 +63,77 @@
                     Contato
                     <span class="absolute -bottom-1 left-0 w-0 h-[2px] bg-secondary transition-all duration-300 group-hover/nav:w-full"></span>
                 </a>
+
+                <div class="w-px h-6 bg-white/10"></div>
+
+                <div class="flex items-center gap-2">
+                    <a href="paineladm.php" title="Admin" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-all border border-white/5">
+                        <i class="fa-solid fa-gear text-xs"></i>
+                    </a>
+                </div>
             </nav>
 
-            <!-- Mobile Menu Toggle -->
-            <button id="menuToggle" class="lg:hidden relative z-[70] w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex flex-col justify-center items-center gap-[5px] text-white hover:bg-white/10 transition-all group" aria-expanded="false" aria-controls="mobileMenu" aria-label="Alternar menu">
-                <span class="w-5 h-[2px] bg-current rounded-full transition-transform duration-300 origin-center group-[.is-active]:translate-y-[7px] group-[.is-active]:rotate-45"></span>
-                <span class="w-5 h-[2px] bg-current rounded-full transition-opacity duration-300 origin-center group-[.is-active]:opacity-0"></span>
-                <span class="w-5 h-[2px] bg-current rounded-full transition-transform duration-300 origin-center group-[.is-active]:-translate-y-[7px] group-[.is-active]:-rotate-45"></span>
+            <!-- Mobile Menu Toggle Button (Sleek, glowing, visible on mobile & tablet < 1024px) -->
+            <button id="sidebarToggleBtn" class="flex lg:hidden items-center justify-center w-10 h-10 rounded-xl bg-slate-900/80 border border-white/10 text-cyan-400 hover:text-white transition-all shadow-lg active:scale-95" aria-label="Abrir Menu">
+                <i class="fa-solid fa-bars text-lg"></i>
             </button>
         </div>
     </header>
 
-    <!-- Mobile Menu -->
-    <nav id="mobileMenu" aria-hidden="true" class="fixed top-0 right-0 w-80 max-w-full h-full z-[60] bg-dark-900/95 backdrop-blur-xl border-l border-white/10 p-8 pt-24 flex flex-col gap-6 transform translate-x-full transition-transform duration-300 ease-in-out">
-        <a href="#sobre" class="mobile-link text-lg font-semibold text-gray-300 hover:text-white transition-colors border-b border-white/5 pb-3">Sobre</a>
-        <a href="#habilidades" class="mobile-link text-lg font-semibold text-gray-300 hover:text-white transition-colors border-b border-white/5 pb-3">Habilidades</a>
-        <a href="#experiencia" class="mobile-link text-lg font-semibold text-gray-300 hover:text-white transition-colors border-b border-white/5 pb-3">Experiência</a>
-        <a href="#projetos" class="mobile-link text-lg font-semibold text-gray-300 hover:text-white transition-colors border-b border-white/5 pb-3">Projetos</a>
-        <a href="#contato" class="mobile-link text-lg font-semibold text-gray-300 hover:text-white transition-colors border-b border-white/5 pb-3">Contato</a>
-        <div class="mt-auto pt-6 flex gap-3">
-                        <a href="https://github.com/fwbiodev7" target="_blank" class="flex-1 py-3 rounded-xl bg-white/5 border border-white/10 text-center text-slate-300 hover:text-white hover:bg-white/10 transition-all">
-                <i class="fa-brands fa-github"></i>
-            </a>
-                                    <a href="https://instagram.com/fwbio7" target="_blank" class="flex-1 py-3 rounded-xl bg-white/5 border border-white/10 text-center text-slate-300 hover:text-white hover:bg-white/10 transition-all">
-                <i class="fa-brands fa-instagram"></i>
-            </a>
-                                    <a href="https://wa.me/5535988442138" target="_blank" class="flex-1 py-3 rounded-xl bg-white/5 border border-white/10 text-center text-slate-300 hover:text-white hover:bg-white/10 transition-all">
-                <i class="fa-brands fa-whatsapp"></i>
-            </a>
-                    </div>
-    </nav>
-    <div id="menuOverlay" class="fixed inset-0 bg-black/50 z-[55] opacity-0 pointer-events-none transition-opacity duration-300 ease-in-out"></div>
+    <!-- Sidebar Backdrop Overlay -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- ===================== RESPONSIVE SIDEBAR (Image 1 @ilmah) ===================== -->
+    <aside id="appSidebar" class="sidebar" aria-label="Navegação Lateral">
+        <div class="logo_content">
+            <div class="logo_brand">
+                <div class="logo_icon">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+            </div>
+            <button id="sidebarCloseBtn" class="sidebar-close-btn" aria-label="Fechar Menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <ul class="nav_list">
+            <li>
+                <a href="#" class="active" title="Início">
+                    <i class="fa-solid fa-house"></i>
+                    <span class="links_name">Início</span>
+                </a>
+            </li>
+            <li>
+                <a href="#sobre" title="Sobre">
+                    <i class="fa-solid fa-user"></i>
+                    <span class="links_name">Sobre</span>
+                </a>
+            </li>
+            <li>
+                <a href="#habilidades" title="Habilidades">
+                    <i class="fa-solid fa-code"></i>
+                    <span class="links_name">Habilidades</span>
+                </a>
+            </li>
+            <li>
+                <a href="#experiencia" title="Experiência">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span class="links_name">Experiência</span>
+                </a>
+            </li>
+            <li>
+                <a href="#projetos" title="Projetos">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span class="links_name">Projetos</span>
+                </a>
+            </li>
+            <li>
+                <a href="#contato" title="Contato">
+                    <i class="fa-solid fa-comment-dots"></i>
+                    <span class="links_name">Contato</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
 
 
     <!-- ===================== HERO ===================== -->
@@ -172,7 +212,7 @@
             <div class="glass-card rounded-3xl p-8 border-white/10">
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-left lg:text-center">
                     <div class="space-y-1">
-                        <div class="text-4xl lg:text-5xl font-black text-gradient counter" data-target="5">0</div>
+                        <div class="text-4xl lg:text-5xl font-black text-gradient counter" data-target="6">0</div>
                         <div class="text-xs font-bold uppercase tracking-widest text-slate-500">Projetos</div>
                     </div>
                     <div class="space-y-1">
@@ -467,8 +507,50 @@
             <!-- Projects Grid -->
             <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
                                                         <div class="project-card glass-card rounded-2xl overflow-hidden group flex flex-col reveal"
-                         data-status="concluido"
+                         data-status="em_desenvolvimento"
                          style="transition-delay: 0s;">
+
+                        <!-- Image -->
+                        <div class="relative h-56 sm:h-64 overflow-hidden">
+                            <img src="uploads/proj_6a9b056e19f5d9.32846642.png"
+                                 alt="StudyFlow IA - Enem"
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1"
+                                 loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/10 to-transparent"></div>
+
+                            <!-- Status Badge -->
+                            <div class="absolute top-4 right-4 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider backdrop-blur-xl border border-white/10
+                                bg-amber-500/20 text-amber-400 border-amber-500/20">
+                                em desenvolvimento                            </div>
+
+                            <!-- Overlay Actions -->
+                            <div class="absolute inset-0 bg-dark-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                                <a href="projeto_detalhes.html?id=6" class="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-primary hover:text-black transition-all">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-primary transition-colors line-clamp-1">
+                                StudyFlow IA - Enem                            </h3>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-4 line-clamp-2 flex-grow">
+                                ENEM StudyFlow AI é um app que gera cronogramas de estudo personalizados por Inteligência Artificial, ajudando estudantes a se organizarem e mantere                            </p>
+
+                            <div class="pt-4 border-t border-white/5 flex justify-between items-center">
+                                <a href="projeto_detalhes.html?id=6" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary hover:text-white transition-colors group/link">
+                                    Ver Detalhes
+                                    <i class="fa-solid fa-arrow-right text-[10px] group-hover/link:translate-x-1 transition-transform"></i>
+                                </a>
+                                <span class="text-[10px] text-slate-600 font-mono">
+                                    04/09/2026                                </span>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="project-card glass-card rounded-2xl overflow-hidden group flex flex-col reveal"
+                         data-status="concluido"
+                         style="transition-delay: 0.1s;">
 
                         <!-- Image -->
                         <div class="relative h-56 sm:h-64 overflow-hidden">
@@ -510,7 +592,7 @@
                     </div>
                                         <div class="project-card glass-card rounded-2xl overflow-hidden group flex flex-col reveal"
                          data-status="concluido"
-                         style="transition-delay: 0.1s;">
+                         style="transition-delay: 0.2s;">
 
                         <!-- Image -->
                         <div class="relative h-56 sm:h-64 overflow-hidden">
@@ -552,7 +634,7 @@
                     </div>
                                         <div class="project-card glass-card rounded-2xl overflow-hidden group flex flex-col reveal"
                          data-status="em_desenvolvimento"
-                         style="transition-delay: 0.2s;">
+                         style="transition-delay: 0.3s;">
 
                         <!-- Image -->
                         <div class="relative h-56 sm:h-64 overflow-hidden">
@@ -594,7 +676,7 @@
                     </div>
                                         <div class="project-card glass-card rounded-2xl overflow-hidden group flex flex-col reveal"
                          data-status="concluido"
-                         style="transition-delay: 0.3s;">
+                         style="transition-delay: 0.4s;">
 
                         <!-- Image -->
                         <div class="relative h-56 sm:h-64 overflow-hidden">
@@ -636,7 +718,7 @@
                     </div>
                                         <div class="project-card glass-card rounded-2xl overflow-hidden group flex flex-col reveal"
                          data-status="concluido"
-                         style="transition-delay: 0.4s;">
+                         style="transition-delay: 0.5s;">
 
                         <!-- Image -->
                         <div class="relative h-56 sm:h-64 overflow-hidden">
@@ -683,10 +765,105 @@
     <!-- ===================== CONTATO ===================== -->
     <section id="contato" class="py-20 lg:py-32 px-4 sm:px-6">
         <div class="container mx-auto max-w-4xl">
-            <div class="text-left lg:text-center mb-16 space-y-4 reveal">
+            <div class="text-left lg:text-center mb-10 space-y-4 reveal">
                 <span class="text-xs font-black uppercase tracking-[0.3em] text-secondary">Fale Comigo</span>
                 <h2 class="text-4xl lg:text-6xl font-black tracking-tighter">Entre em <span class="text-gradient">Contato</span></h2>
                 <div class="w-20 h-1 bg-gradient-to-r from-secondary via-primary to-accent rounded-full lg:mx-auto"></div>
+            </div>
+
+            <!-- ===================== CONTACT DOCK ANIMATION 3D (Image 2) ===================== -->
+            <div class="dock-container reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/80 border border-white/10 text-xs font-semibold text-slate-300 mb-5 shadow-lg backdrop-blur-md">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_#22d3ee]"></span>
+                    Conexões Rápidas • Passe o mouse ou toque para conectar
+                </div>
+                <div class="dock-casing" role="toolbar" aria-label="Contact Dock">
+                    <ul class="dock-keys">
+                        <!-- Key C: GitHub -->
+                        <li class="key" style="--brand: #ffffff; --brand-icon: #111827;">
+                            <a class="key_hit" href="https://github.com/fwbiodev7" target="_blank" aria-label="GitHub">
+                                <span class="key__glow"></span>
+                                <span class="key__cap">
+                                    <span class="key__face key__face--letter">C</span>
+                                    <span class="key__face key__face--icon"><i class="fa-brands fa-github"></i></span>
+                                </span>
+                                <span class="key__tip">GitHub</span>
+                            </a>
+                        </li>
+
+                        <!-- Key O: LinkedIn -->
+                        <li class="key" style="--brand: #0a66c2; --brand-icon: #0a66c2;">
+                            <a class="key_hit" href="https://www.linkedin.com/in/fabio-lima-rodrigues-941336326" target="_blank" aria-label="LinkedIn">
+                                <span class="key__glow"></span>
+                                <span class="key__cap">
+                                    <span class="key__face key__face--letter">O</span>
+                                    <span class="key__face key__face--icon"><i class="fa-brands fa-linkedin-in"></i></span>
+                                </span>
+                                <span class="key__tip">LinkedIn</span>
+                            </a>
+                        </li>
+
+                        <!-- Key N: WhatsApp -->
+                        <li class="key" style="--brand: #25d366; --brand-icon: #16a34a;">
+                            <a class="key_hit" href="https://wa.me/5535988442138" target="_blank" aria-label="WhatsApp">
+                                <span class="key__glow"></span>
+                                <span class="key__cap">
+                                    <span class="key__face key__face--letter">N</span>
+                                    <span class="key__face key__face--icon"><i class="fa-brands fa-whatsapp"></i></span>
+                                </span>
+                                <span class="key__tip">WhatsApp</span>
+                            </a>
+                        </li>
+
+                        <!-- Key T: Instagram -->
+                        <li class="key" style="--brand: #e1306c; --brand-icon: #e1306c;">
+                            <a class="key_hit" href="https://instagram.com/fwbio7" target="_blank" aria-label="Instagram">
+                                <span class="key__glow"></span>
+                                <span class="key__cap">
+                                    <span class="key__face key__face--letter">T</span>
+                                    <span class="key__face key__face--icon"><i class="fa-brands fa-instagram"></i></span>
+                                </span>
+                                <span class="key__tip">Instagram</span>
+                            </a>
+                        </li>
+
+                        <!-- Key A: E-mail -->
+                        <li class="key" style="--brand: #ea4335; --brand-icon: #ea4335;">
+                            <a class="key_hit" href="mailto:zfabiobrronaldo@gmail.com" aria-label="E-mail">
+                                <span class="key__glow"></span>
+                                <span class="key__cap">
+                                    <span class="key__face key__face--letter">A</span>
+                                    <span class="key__face key__face--icon"><i class="fa-solid fa-envelope"></i></span>
+                                </span>
+                                <span class="key__tip">E-mail</span>
+                            </a>
+                        </li>
+
+                        <!-- Key T: Projetos / Portfólio -->
+                        <li class="key" style="--brand: #8b5cf6; --brand-icon: #8b5cf6;">
+                            <a class="key_hit" href="#projetos" aria-label="Projetos">
+                                <span class="key__glow"></span>
+                                <span class="key__cap">
+                                    <span class="key__face key__face--letter">T</span>
+                                    <span class="key__face key__face--icon"><i class="fa-solid fa-folder-open"></i></span>
+                                </span>
+                                <span class="key__tip">Projetos</span>
+                            </a>
+                        </li>
+
+                        <!-- Key O: Voltar ao Topo -->
+                        <li class="key" style="--brand: #38bdf8; --brand-icon: #0284c7;">
+                            <a class="key_hit" href="#" aria-label="Topo">
+                                <span class="key__glow"></span>
+                                <span class="key__cap">
+                                    <span class="key__face key__face--letter">O</span>
+                                    <span class="key__face key__face--icon"><i class="fa-solid fa-arrow-up"></i></span>
+                                </span>
+                                <span class="key__tip">Voltar ao Topo</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </div>
 
             <div class="grid md:grid-cols-2 gap-8 reveal">

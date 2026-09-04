@@ -341,10 +341,105 @@ $totalExp = $pdo->query("SELECT COUNT(*) FROM experiencias")->fetchColumn();
     <!-- ===================== CONTATO ===================== -->
     <section id="contato" class="py-20 lg:py-32 px-4 sm:px-6">
         <div class="container mx-auto max-w-4xl">
-            <div class="text-left lg:text-center mb-16 space-y-4 reveal">
+            <div class="text-left lg:text-center mb-10 space-y-4 reveal">
                 <span class="text-xs font-black uppercase tracking-[0.3em] text-secondary">Fale Comigo</span>
                 <h2 class="text-4xl lg:text-6xl font-black tracking-tighter">Entre em <span class="text-gradient">Contato</span></h2>
                 <div class="w-20 h-1 bg-gradient-to-r from-secondary via-primary to-accent rounded-full lg:mx-auto"></div>
+            </div>
+
+            <!-- ===================== CONTACT DOCK ANIMATION 3D (Image 2) ===================== -->
+            <div class="dock-container reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/80 border border-white/10 text-xs font-semibold text-slate-300 mb-5 shadow-lg backdrop-blur-md">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_#22d3ee]"></span>
+                    Conexões Rápidas • Passe o mouse ou toque para conectar
+                </div>
+                <div class="dock-casing" role="toolbar" aria-label="Contact Dock">
+                    <ul class="dock-keys">
+                        <!-- Key C: GitHub -->
+                        <li class="key" style="--brand: #ffffff; --brand-icon: #111827;">
+                            <a class="key_hit" href="<?php echo htmlspecialchars($github ?: 'https://github.com/fwbiodev7'); ?>" target="_blank" aria-label="GitHub">
+                                <span class="key__glow"></span>
+                                <span class="key__cap">
+                                    <span class="key__face key__face--letter">C</span>
+                                    <span class="key__face key__face--icon"><i class="fa-brands fa-github"></i></span>
+                                </span>
+                                <span class="key__tip">GitHub</span>
+                            </a>
+                        </li>
+
+                        <!-- Key O: LinkedIn -->
+                        <li class="key" style="--brand: #0a66c2; --brand-icon: #0a66c2;">
+                            <a class="key_hit" href="<?php echo htmlspecialchars($linkedin ?: 'https://www.linkedin.com/in/fabio-lima-rodrigues-941336326'); ?>" target="_blank" aria-label="LinkedIn">
+                                <span class="key__glow"></span>
+                                <span class="key__cap">
+                                    <span class="key__face key__face--letter">O</span>
+                                    <span class="key__face key__face--icon"><i class="fa-brands fa-linkedin-in"></i></span>
+                                </span>
+                                <span class="key__tip">LinkedIn</span>
+                            </a>
+                        </li>
+
+                        <!-- Key N: WhatsApp -->
+                        <li class="key" style="--brand: #25d366; --brand-icon: #16a34a;">
+                            <a class="key_hit" href="https://wa.me/<?php echo preg_replace('/\D/', '', $perfil['whatsapp'] ?? '5535988442138'); ?>" target="_blank" aria-label="WhatsApp">
+                                <span class="key__glow"></span>
+                                <span class="key__cap">
+                                    <span class="key__face key__face--letter">N</span>
+                                    <span class="key__face key__face--icon"><i class="fa-brands fa-whatsapp"></i></span>
+                                </span>
+                                <span class="key__tip">WhatsApp</span>
+                            </a>
+                        </li>
+
+                        <!-- Key T: Instagram -->
+                        <li class="key" style="--brand: #e1306c; --brand-icon: #e1306c;">
+                            <a class="key_hit" href="<?php echo htmlspecialchars($instagram ?: 'https://instagram.com/fwbio7'); ?>" target="_blank" aria-label="Instagram">
+                                <span class="key__glow"></span>
+                                <span class="key__cap">
+                                    <span class="key__face key__face--letter">T</span>
+                                    <span class="key__face key__face--icon"><i class="fa-brands fa-instagram"></i></span>
+                                </span>
+                                <span class="key__tip">Instagram</span>
+                            </a>
+                        </li>
+
+                        <!-- Key A: E-mail -->
+                        <li class="key" style="--brand: #ea4335; --brand-icon: #ea4335;">
+                            <a class="key_hit" href="mailto:<?php echo htmlspecialchars($email ?: 'zfabiobrronaldo@gmail.com'); ?>" aria-label="E-mail">
+                                <span class="key__glow"></span>
+                                <span class="key__cap">
+                                    <span class="key__face key__face--letter">A</span>
+                                    <span class="key__face key__face--icon"><i class="fa-solid fa-envelope"></i></span>
+                                </span>
+                                <span class="key__tip">E-mail</span>
+                            </a>
+                        </li>
+
+                        <!-- Key T: Projetos / Portfólio -->
+                        <li class="key" style="--brand: #8b5cf6; --brand-icon: #8b5cf6;">
+                            <a class="key_hit" href="#projetos" aria-label="Projetos">
+                                <span class="key__glow"></span>
+                                <span class="key__cap">
+                                    <span class="key__face key__face--letter">T</span>
+                                    <span class="key__face key__face--icon"><i class="fa-solid fa-folder-open"></i></span>
+                                </span>
+                                <span class="key__tip">Projetos</span>
+                            </a>
+                        </li>
+
+                        <!-- Key O: Voltar ao Topo -->
+                        <li class="key" style="--brand: #38bdf8; --brand-icon: #0284c7;">
+                            <a class="key_hit" href="#" aria-label="Topo">
+                                <span class="key__glow"></span>
+                                <span class="key__cap">
+                                    <span class="key__face key__face--letter">O</span>
+                                    <span class="key__face key__face--icon"><i class="fa-solid fa-arrow-up"></i></span>
+                                </span>
+                                <span class="key__tip">Voltar ao Topo</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </div>
 
             <div class="grid md:grid-cols-2 gap-8 reveal">
