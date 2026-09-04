@@ -14,6 +14,94 @@
 
     <!-- CSS do Tailwind (Compilado localmente) -->
     <link rel="stylesheet" href="assets/css/output.css">
+
+    <!-- =====================================================
+         MOBILE MENU — Melhorias Visuais
+         (blur no fundo, transições fluidas, stagger nos links)
+         ===================================================== -->
+    <style>
+        /* ── Painel lateral: curva de aceleração premium ── */
+        #mobileMenu {
+            transition:
+                transform  0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.45s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            will-change: transform;
+        }
+
+        /* Sombra lateral ao abrir */
+        #mobileMenu.translate-x-0 {
+            box-shadow:
+                -24px 0 80px rgba(0, 0, 0, 0.72),
+                -6px  0 24px rgba(21, 217, 255, 0.07),
+                -2px  0  8px rgba(0, 0, 0, 0.45);
+        }
+
+        /* ── Overlay: desfoque suave do conteúdo de fundo ── */
+        #menuOverlay {
+            transition:
+                opacity         0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                backdrop-filter 0.45s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+        }
+        #menuOverlay.opacity-100 {
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        /* ── Botão hambúrguer: glow sutil ao ativar ── */
+        #menuToggle {
+            transition:
+                background 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                transform  0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+        #menuToggle.is-active {
+            background: rgba(21, 217, 255, 0.08) !important;
+            box-shadow:
+                0 0 0 1px rgba(21, 217, 255, 0.24),
+                0 0 16px rgba(21, 217, 255, 0.14);
+        }
+
+        /* ── Barras do hambúrguer → X: transição uniforme ── */
+        #menuToggle span {
+            transition:
+                transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity   0.28s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            display: block;
+        }
+
+        /* ── Animação de entrada dos itens do menu (stagger) ── */
+        #mobileMenu a,
+        #mobileMenu .mt-auto {
+            opacity: 0;
+            transform: translateX(18px);
+            transition:
+                opacity      0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                transform    0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                padding-left 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #mobileMenu.translate-x-0 a:nth-child(1)  { opacity:1; transform:translateX(0); transition-delay:0.10s; }
+        #mobileMenu.translate-x-0 a:nth-child(2)  { opacity:1; transform:translateX(0); transition-delay:0.16s; }
+        #mobileMenu.translate-x-0 a:nth-child(3)  { opacity:1; transform:translateX(0); transition-delay:0.22s; }
+        #mobileMenu.translate-x-0 a:nth-child(4)  { opacity:1; transform:translateX(0); transition-delay:0.28s; }
+        #mobileMenu.translate-x-0 a:nth-child(5)  { opacity:1; transform:translateX(0); transition-delay:0.34s; }
+        #mobileMenu.translate-x-0 .mt-auto        { opacity:1; transform:translateX(0); transition-delay:0.40s; }
+
+        /* Reset rápido ao fechar (sem delay) */
+        #mobileMenu.translate-x-full a,
+        #mobileMenu.translate-x-full .mt-auto {
+            opacity: 0;
+            transform: translateX(18px);
+            transition-delay: 0s;
+        }
+
+        /* Hover: pequeno recuo visual nos links */
+        #mobileMenu a:hover {
+            padding-left: 6px;
+        }
+    </style>
 </head>
 <body class="antialiased overflow-x-hidden selection:bg-primary/30 selection:text-white relative font-sans noise grid-bg">
 

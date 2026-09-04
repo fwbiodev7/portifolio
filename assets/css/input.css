@@ -343,6 +343,107 @@
 
 
 
+    /* ============================================================
+       MOBILE MENU — Melhorias Visuais (blur + transições fluidas)
+       ============================================================ */
+
+    /* Painel lateral: duração e curva de aceleração mais premium */
+    #mobileMenu {
+        transition:
+            transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+            box-shadow 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+        will-change: transform;
+    }
+
+    /* Sombra dramática quando o menu está aberto */
+    #mobileMenu.translate-x-0 {
+        box-shadow:
+            -24px 0 80px rgba(0, 0, 0, 0.7),
+            -8px  0 24px rgba(21, 217, 255, 0.06),
+            -2px  0  8px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Overlay: desfoque do conteúdo de fundo + fade suave */
+    #menuOverlay {
+        transition:
+            opacity  0.45s cubic-bezier(0.4, 0, 0.2, 1),
+            backdrop-filter 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+            -webkit-backdrop-filter 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+        backdrop-filter: blur(0px);
+        -webkit-backdrop-filter: blur(0px);
+    }
+    #menuOverlay.opacity-100 {
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+    }
+
+    /* Botão hambúrguer: transição geral mais suave */
+    #menuToggle {
+        transition:
+            background 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+            box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+            transform  0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #menuToggle.is-active {
+        background: rgba(21, 217, 255, 0.08);
+        box-shadow:
+            0 0 0 1px rgba(21, 217, 255, 0.22),
+            0 0 14px rgba(21, 217, 255, 0.14);
+    }
+
+    /* Barras do hambúrguer → X: timing e curva uniformes */
+    #menuToggle span {
+        transition:
+            transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+            opacity   0.3s cubic-bezier(0.4, 0, 0.2, 1),
+            width     0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: block;
+    }
+
+    /* Animação de entrada escalonada nos links do menu */
+    #mobileMenu a,
+    #mobileMenu .mt-auto {
+        opacity: 0;
+        transform: translateX(20px);
+        transition:
+            opacity   0.35s cubic-bezier(0.4, 0, 0.2, 1),
+            transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+            color     0.25s ease,
+            text-shadow 0.25s ease;
+    }
+
+    /* Quando o menu está visível, animar cada item com delay escalonado */
+    #mobileMenu.translate-x-0 a:nth-child(1),
+    #mobileMenu.translate-x-0 .mt-auto { opacity: 1; transform: translateX(0); }
+    #mobileMenu.translate-x-0 a:nth-child(1) { transition-delay: 0.12s; }
+    #mobileMenu.translate-x-0 a:nth-child(2) {
+        opacity: 1; transform: translateX(0); transition-delay: 0.18s;
+    }
+    #mobileMenu.translate-x-0 a:nth-child(3) {
+        opacity: 1; transform: translateX(0); transition-delay: 0.24s;
+    }
+    #mobileMenu.translate-x-0 a:nth-child(4) {
+        opacity: 1; transform: translateX(0); transition-delay: 0.30s;
+    }
+    #mobileMenu.translate-x-0 a:nth-child(5) {
+        opacity: 1; transform: translateX(0); transition-delay: 0.36s;
+    }
+    #mobileMenu.translate-x-0 .mt-auto {
+        opacity: 1; transform: translateX(0); transition-delay: 0.42s;
+    }
+
+    /* Hover nos links: glow sutil */
+    #mobileMenu a:hover {
+        padding-left: 6px;
+        transition:
+            padding-left 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+            opacity      0.25s ease,
+            transform    0.25s ease,
+            text-shadow  0.25s ease;
+    }
+
+    /* ============================================================ */
+
     /* Cursor Glow */
     .cursor-glow {
         pointer-events: none;
