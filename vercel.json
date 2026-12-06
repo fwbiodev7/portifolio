@@ -1,0 +1,61 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/projetonexus",
+      "destination": "/nexus",
+      "permanent": true
+    },
+    {
+      "source": "/nexus-studio",
+      "destination": "/nexus",
+      "permanent": true
+    },
+    {
+      "source": "/darklight-requiem",
+      "destination": "/darklight",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/starvendas",
+      "destination": "/starvendas",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/starvote",
+      "destination": "/starvote",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/infoindustrial",
+      "destination": "/infoindustrial",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/copa-solidaria",
+      "destination": "/copa-solidaria",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/reciclavga",
+      "destination": "/reciclavga",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/studyflow",
+      "destination": "/studyflow",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/darklight",
+      "destination": "/darklight",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/nexus",
+      "destination": "/nexus",
+      "permanent": true
+    }
+  ]
+}
